@@ -1,0 +1,1633 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Charge Studio</title><style>:root{color-scheme:dark;--base:#0b101d;--panel:#11192a;--raised:#162136;--line:#2b3851;--text:#edf3ff;--muted:#a7b7d3;--cyan:#65ebf2;--lime:#c6fa68;--pink:#ffa6ba;--mono:ui-monospace,Consolas,"Liberation Mono",monospace;font-family:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--text)}[hidden]{display:none!important}
+button,input,select{font:inherit}button,a,input,select,textarea{touch-action:manipulation}button,.button,select{background:var(--raised);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 12px;min-height:40px;cursor:pointer;font-size:13px;white-space:nowrap}button:hover,.button:hover{border-color:var(--cyan)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.primary{background:var(--cyan);border-color:var(--cyan);color:#0a252e;font-weight:800}.lime{background:var(--lime);border-color:var(--lime);color:#152407;font-weight:800}small,.muted{color:var(--muted)}a{color:var(--cyan);text-decoration:none}.button{display:inline-flex;align-items:center}.active,[aria-selected=true]{border-color:var(--cyan);color:var(--cyan)}input,select{max-width:100%}input:not([type=file]){border:1px solid var(--line);border-radius:8px;background:var(--base);color:var(--text);padding:10px}
+header{position:relative;border-bottom:1px solid var(--line);background:#101827;min-height:76px;display:flex;gap:20px;align-items:center;padding:12px clamp(12px,3vw,42px);justify-content:space-between;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--cyan);color:#08202a;font-size:28px;font-weight:800}.brand h1{font-size:20px;margin:0;letter-spacing:-.04em}.brand p{margin:3px 0 0;font:11px var(--mono);letter-spacing:.035em;color:var(--muted)}.tag{border:1px solid var(--line);border-radius:99px;color:var(--cyan);padding:7px 10px;font:11px var(--mono)}.toolbar{padding:10px clamp(12px,3vw,42px);background:#0e1625;border-bottom:1px solid var(--line)}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.spread{justify-content:space-between}.title{font-size:13px;font-weight:700;letter-spacing:.045em;margin:0;color:var(--text);display:flex;align-items:center;min-height:28px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}.panelbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:9px 12px}.panelbody{padding:12px}.workspace{display:grid;grid-template-columns:minmax(185px,225px) minmax(280px,1.45fr) minmax(290px,1fr);gap:12px;padding:12px clamp(12px,3vw,42px)}.explorer,.workpanel,.output{min-height:0}.stack{display:grid;gap:12px;align-content:start}.files,.recent{display:flex;flex-direction:column;gap:4px;max-height:340px;overflow:auto}.file{display:block;text-align:left;overflow:hidden;text-overflow:ellipsis;min-height:36px}.file.folder{color:var(--lime)}.file.asset{color:var(--muted)}.compact button{min-height:34px;padding:6px 9px;font-size:12px}.tabs{display:flex;gap:4px;overflow:auto;padding:6px 8px;border-bottom:1px solid var(--line);min-height:46px}.tabs button{min-height:30px;padding:5px 9px;font:12px var(--mono)}.tab{display:flex;gap:2px}.tab .close-tab{width:25px;padding:4px;color:var(--muted)}.editwrap{display:flex;position:relative;height:clamp(320px,55vh,710px);background:#0b1323;overflow:hidden}.lineclip{width:48px;overflow:hidden;border-right:1px solid #24334b;flex:none;background:#0e182a}.lines{margin:0;text-align:right;padding:12px 8px;color:#8192af;font:14px/22px var(--mono);user-select:none}.editpane{position:relative;flex:1;min-width:0}.editor,.highlight{position:absolute;inset:0;margin:0;padding:12px;font:14px/22px var(--mono);letter-spacing:0;tab-size:4;border:0;white-space:pre;overflow:auto;box-sizing:border-box;scrollbar-width:thin}.highlight{pointer-events:none;color:#edf3ff;scrollbar-color:transparent transparent}.editor{background:transparent;resize:none;color:transparent;caret-color:white;width:100%;height:100%;border-radius:0;outline-offset:-2px}.editor::selection{background:#42619290;color:transparent}.kw{color:var(--cyan)}.str{color:var(--lime)}.num{color:#ffd08a}.op{color:#c5aeff}.comment{color:#8094b4}.symbols{border-top:1px solid var(--line);padding:8px;background:#121e32}.symbols button{font:13px var(--mono);min-width:42px}.findbar{padding:9px;border-bottom:1px solid var(--line)}.findbar input{width:140px;font-size:13px}.suggestions{position:absolute;left:52px;bottom:8px;max-width:calc(100% - 64px);z-index:4;padding:6px;border-radius:8px;background:#17253b;border:1px solid var(--line)}.suggestions button{font:12px var(--mono)}
+.stage{position:relative;min-height:310px;overflow:auto;background:radial-gradient(ellipse at 80% 0%,#17314a,#0b1321 65%);isolation:isolate}.stage:fullscreen{width:100%;height:100%;background:#0b1321}.stage-large{min-height:min(62vh,690px)}.stage-message{color:var(--muted);font-size:13px;position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;pointer-events:none}.cvm-surface{position:relative;min-width:100%;min-height:inherit}.cvm-object{position:absolute;margin:0;min-height:0;min-width:0;display:grid;align-content:center;line-height:1.1;padding:0 8px;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}.cvm-label{pointer-events:none;padding-left:0}.cvm-orb{border-radius:50%;padding:0}.cvm-box,.cvm-sprite{padding:0}.cvm-sprite{object-fit:contain}.cvm-scene{padding:0;display:block}
+.log{margin:0;min-height:90px;max-height:220px;overflow:auto;padding:10px 12px;font:12px/1.65 var(--mono);word-break:break-word}.log p{margin:0 0 4px;white-space:pre-wrap}.log .error{color:var(--pink)}.log .warning{color:#ffd08a}.log .program{color:var(--lime)}.log .located{cursor:pointer}.status{color:var(--muted);font:11px var(--mono);overflow-wrap:anywhere}.footer{padding:12px clamp(12px,3vw,42px);color:var(--muted);font:11px var(--mono)}
+.graphscroll{height:clamp(340px,55vh,710px);overflow:auto;background-color:#0b1323;background-image:radial-gradient(#35496a 1px,transparent 1px);background-size:20px 20px}.graphregion{position:relative}.graph{position:absolute;transform-origin:0 0}.graphlines{position:absolute;pointer-events:none}.node{position:absolute;width:182px;border:1px solid #456286;background:#142238;box-shadow:0 6px 18px #0409139a;border-radius:10px;overflow:hidden}.nodehead{cursor:grab;touch-action:none;background:#1b304c;font:700 13px var(--mono);padding:11px;color:var(--cyan);user-select:none;overflow:hidden;text-overflow:ellipsis}.nodeports{padding:5px;display:grid;gap:4px}.nodeports button{width:100%;min-height:34px;padding:5px;font:11px var(--mono);white-space:normal;text-align:left}.nodeports .out{color:var(--lime);text-align:right}.nodeports .selected{outline:2px solid var(--lime)}.linklist{padding:8px 12px;display:grid;gap:4px;max-height:160px;overflow:auto}.linkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font:11px var(--mono);overflow-wrap:anywhere}.linkrow button{min-height:30px;padding:4px 8px}
+.browsergrid{display:grid;grid-template-columns:minmax(240px,310px) minmax(0,1fr);gap:12px;padding:12px clamp(12px,3vw,42px)}.drop{border:1px dashed #6383a8;border-radius:10px;text-align:center;padding:18px 10px;color:var(--muted);font-size:13px}.dragging .drop,.drop.dragging{border-color:var(--lime);background:#2d4023}.info{overflow-wrap:anywhere;font-size:13px}.info dl{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;margin:0}.info dd{margin:0;color:var(--muted)}dialog{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;width:min(95vw,680px)}dialog::backdrop{background:#050914c9}dialog iframe{border:0;width:100%;height:68vh}.doc{max-width:910px;margin:auto;padding:22px clamp(14px,4vw,42px) 54px;line-height:1.6}.doc h2{margin-top:30px;color:var(--cyan)}.doc pre{white-space:pre;overflow:auto;padding:13px;background:#0a1322;border:1px solid var(--line);border-radius:8px}.doc code{font-family:var(--mono);color:#d2efff}.doc table{border-collapse:collapse;width:100%;font-size:14px}.doc td,.doc th{border:1px solid var(--line);padding:8px;text-align:left}
+@media(max-width:1130px){.workspace{grid-template-columns:180px minmax(0,1fr)}.output{grid-column:1/-1;grid-template-columns:1fr 1fr}}
+@media(max-width:660px){header{gap:8px;padding-top:8px;padding-bottom:8px}.tag{font-size:10px}.workspace,.browsergrid{display:flex;flex-direction:column}.output{grid-template-columns:1fr}.files{max-height:140px}.editwrap{height:390px}.editwrap .editor,.editwrap .highlight,.lines{font-size:16px}.lineclip{width:39px}.lineclip .lines{padding-right:5px}.browsergrid .output{order:-1}.toolbar button{padding:7px 9px}}
+.stage:fullscreen::after{content:"Press Back or double-tap to exit fullscreen";position:fixed;bottom:8px;right:10px;color:var(--muted);font:11px var(--mono);pointer-events:none}
+</style></head><body><header><div class="brand"><span class="mark" aria-hidden="true">ϟ</span><div><h1>Charge Studio</h1><p>Link. Compile. Execute.</p></div></div><span class="tag">1.0 · GENESIS EDITION</span></header>
+<div class="toolbar row">
+<button id="new">New Project</button><button id="open">Open Project</button><button id="save">Save Project</button><button id="exportSource">Export Charge</button>
+<button id="compile">Compile</button><button id="run" class="primary">Compile &amp; Run</button><button id="exportBuild">Export VCharge</button><button id="stop">Stop</button>
+<button id="link">Link Editor</button><button id="docs">Documentation</button>
+<input id="sourcePicker" type="file" accept=".charge" hidden><input id="assetPicker" type="file" multiple hidden>
+</div>
+<main class="workspace">
+  <aside class="panel explorer">
+    <div class="panelbar"><h2 class="title">EXPLORER</h2><span class="status" id="projectName"></span></div>
+    <div class="panelbody stack">
+      <div class="row compact"><button id="component">New Component</button><button id="folder">New Folder</button><button id="import">Import Resources</button></div>
+      <div id="files" class="files" aria-label="Project files"></div>
+      <div class="row compact"><button id="rename">Rename</button><button id="delete">Delete</button></div>
+      <label class="row" for="examples"><small>Examples</small><select id="examples"><option value="">Choose a project</option><option>HelloWorld</option><option>Counter</option><option>DemoGame</option></select></label>
+    </div>
+  </aside>
+  <section class="panel workpanel">
+    <div class="panelbar"><h2 id="workTitle" class="title">SOURCE</h2><div class="row compact" id="editorTools"><button id="find">Find / Replace</button><button id="format">Format</button><button id="undo" title="Undo">Undo</button><button id="redo" title="Redo">Redo</button></div><div class="row compact" id="graphTools" hidden><button id="zoomOut" title="Zoom out">−</button><button id="zoomIn" title="Zoom in">+</button><button id="graphRefresh">Refresh</button></div></div>
+    <div id="codeView">
+      <div id="tabs" class="tabs" aria-label="Open files"></div>
+      <div id="findbar" class="row findbar compact" hidden><input id="query" aria-label="Find text" placeholder="Find"><input id="replacement" aria-label="Replacement text" placeholder="Replace with"><button id="nextMatch">Next</button><button id="replaceOne">Replace</button><button id="replaceAll">Replace All</button></div>
+      <div class="editwrap">
+        <div class="lineclip" aria-hidden="true" id="lineclip"><pre class="lines" id="lines"></pre></div>
+        <div class="editpane"><pre id="highlight" class="highlight" aria-hidden="true"></pre><textarea id="editor" class="editor" aria-label="Charge source editor" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea></div>
+        <div id="suggestions" class="suggestions row compact" hidden></div>
+      </div>
+      <div id="symbols" class="row symbols compact" aria-label="Charge symbols"></div>
+    </div>
+    <div id="graphView" hidden>
+      <div class="panelbar"><small id="graphInfo">Select an output, then an input.</small><span id="zoomValue" class="status"></span></div>
+      <div id="graphScroll" class="graphscroll"><div id="graphRegion" class="graphregion"><div id="graph" class="graph"></div></div></div>
+      <div id="linkList" class="linklist" aria-label="Source links"></div>
+    </div>
+  </section>
+  <div class="stack output">
+    <section class="panel">
+      <div class="panelbar"><h2 class="title">PREVIEW</h2><span class="status" id="runStatus">Stopped</span></div>
+      <div class="stage" id="stage"><div class="stage-message">Compile &amp; Run opens the project here.</div></div>
+    </section>
+    <section class="panel">
+      <div class="panelbar"><h2 class="title">CONSOLE</h2><button id="clear">Clear</button></div>
+      <div class="log" id="console" role="log" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+<footer class="footer" id="studioStatus">Ready</footer>
+<dialog id="documentation"><div class="panelbar"><h2 class="title">DOCUMENTATION</h2><button id="closeDocs">Close</button></div><iframe title="Charge language reference" id="docFrame"></iframe></dialog>
+<script>
+const ChargePackage = (() => {
+  const utf = new TextEncoder(), decoder = new TextDecoder('utf-8', {fatal:true});
+  const encode = value => utf.encode(value), decode = bytes => decoder.decode(bytes);
+  const json = value => encode(JSON.stringify(value));
+  const readJSON = bytes => JSON.parse(decode(bytes));
+  const need = (valid, message) => { if (!valid) throw Error(message); };
+  const pathOK = name => typeof name === 'string' && name.length <= 200 &&
+    /^[a-zA-Z0-9_. /-]+$/.test(name) && name.split('/').every(part => part && part !== '.' && part !== '..');
+  const limit = 32 * 1024 * 1024;
+  const table = Uint32Array.from({length:256}, (_, i) => {
+    for (let j=0;j<8;j++) i = (i>>>1) ^ (i&1 ? 0xedb88320 : 0);
+    return i;
+  });
+  function crc(bytes) {
+    let n = -1;
+    for (const b of bytes) n = (n>>>8) ^ table[(n^b)&255];
+    return (n^-1)>>>0;
+  }
+  function zip(files) {
+    const entries = [...files].map(([name,data]) => {
+      need(pathOK(name) && data instanceof Uint8Array, 'Invalid ZIP entry');
+      return {key:encode(name), data, crc:crc(data)};
+    });
+    need(entries.length > 0 && entries.length <= 512, 'ZIP entry limit');
+    const size = entries.reduce((n,e)=>n+76+e.key.length*2+e.data.length,22);
+    need(size <= limit,'ZIP size exceeds 32 MiB');
+    const bytes = new Uint8Array(size), view = new DataView(bytes.buffer);
+    const s = (at,n)=>view.setUint16(at,n,true), u = (at,n)=>view.setUint32(at,n,true);
+    let p=0;
+    for (const e of entries) {
+      e.offset=p;
+      u(p,0x04034b50); s(p+4,20); s(p+6,2048); s(p+12,33);
+      u(p+14,e.crc); u(p+18,e.data.length); u(p+22,e.data.length); s(p+26,e.key.length);
+      bytes.set(e.key,p+30); bytes.set(e.data,p+30+e.key.length);
+      p+=30+e.key.length+e.data.length;
+    }
+    const central=p;
+    for (const e of entries) {
+      u(p,0x02014b50); s(p+4,20); s(p+6,20); s(p+8,2048); s(p+14,33);
+      u(p+16,e.crc); u(p+20,e.data.length); u(p+24,e.data.length); s(p+28,e.key.length); u(p+42,e.offset);
+      bytes.set(e.key,p+46); p+=46+e.key.length;
+    }
+    u(p,0x06054b50); s(p+8,entries.length); s(p+10,entries.length); u(p+12,p-central); u(p+16,central);
+    return bytes;
+  }
+  async function unzip(bytes) {
+    need(bytes.length >= 22 && bytes.length <= limit,'Invalid ZIP size');
+    const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
+    const s=at=>view.getUint16(at,true), u=at=>view.getUint32(at,true);
+    let end=bytes.length-22;
+    while (end>=Math.max(0,bytes.length-65557) && (u(end)!==0x06054b50 || end+22+s(end+20)!==bytes.length)) end--;
+    need(end>=Math.max(0,bytes.length-65557) && !s(end+4) && !s(end+6) && s(end+8)===s(end+10),'Invalid ZIP directory');
+    const count=s(end+10), central=u(end+16);
+    need(count>0 && count<=512 && central+u(end+12)===end,'Invalid ZIP entry count or offsets');
+    const files=new Map(), names=new Set();
+    let p=central, total=0;
+    for(let i=0;i<count;i++){
+      need(p+46<=end && u(p)===0x02014b50,'Broken ZIP directory');
+      const flags=s(p+8), method=s(p+10), check=u(p+16), compressed=u(p+20), size=u(p+24);
+      const nl=s(p+28), extra=s(p+30), comment=s(p+32), local=u(p+42);
+      need(p+46+nl+extra+comment<=end && !(flags & ~2062) && s(p+34)===0 &&
+        (method===0 || method===8) && local+30<=central && u(local)===0x04034b50,'Unsupported ZIP entry');
+      const name=decode(bytes.subarray(p+46,p+46+nl)), start=local+30+s(local+26)+s(local+28);
+      need(s(local+6)===flags && s(local+8)===method && start+compressed<=central &&
+        s(local+26)===nl && decode(bytes.subarray(local+30,local+30+nl))===name,'Broken ZIP entry');
+      need(pathOK(name.endsWith('/')?name.slice(0,-1):name) && !names.has(name),'Unsafe or duplicate ZIP path');
+      names.add(name); total+=size; need(total<=limit,'Expanded ZIP exceeds 32 MiB');
+      let data=bytes.slice(start,start+compressed);
+      if(method===8){
+        const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+        data=new Uint8Array(size);
+        let offset=0;
+        try {
+          for(let next=await reader.read();!next.done;next=await reader.read()){
+            need(offset+next.value.length<=size,'Invalid expanded ZIP size');
+            data.set(next.value,offset); offset+=next.value.length;
+          }
+          need(offset===size,'Incomplete ZIP entry');
+        } finally {await reader.cancel();}
+      }
+      need(data.length===size && crc(data)===check,'ZIP checksum mismatch');
+      if(!name.endsWith('/')) files.set(name,data);
+      p+=46+nl+extra+comment;
+    }
+    need(p===end,'Unexpected ZIP directory data');
+    return files;
+  }
+  const hash = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
+    v=>v.toString(16).padStart(2,'0')).join('');
+  function source(name,files,folders=[],layout=[]){
+    return zip(new Map([['project.json',json({format:'Charge Source',version:1,name,folders,layout})],...files]));
+  }
+  const projectName = name => typeof name==='string' && name.trim().length>0 && name.length<=80;
+  async function openSource(bytes){
+    const files=await unzip(bytes), meta=readJSON(files.get('project.json'));
+    need(meta.format==='Charge Source' && meta.version===1 && projectName(meta.name),'Invalid .charge manifest');
+    need(meta.folders===undefined || (Array.isArray(meta.folders)&&meta.folders.every(pathOK)),'Invalid project folders');
+    const layout=meta.layout??[];
+    need(Array.isArray(layout)&&layout.length<=128&&layout.every(entry=>
+      Array.isArray(entry)&&entry.length===2&&typeof entry[0]==='string'&&entry[0].length<=64&&
+      ['x','y'].every(key=>Number.isFinite(entry[1]?.[key])&&entry[1][key]>=0&&entry[1][key]<=6000)),
+      'Invalid link editor layout');
+    files.delete('project.json');
+    need([...files.keys()].some(name=>name.endsWith('.ch')&&!name.startsWith('assets/')),'Missing Charge source (.ch)');
+    return {name:meta.name,files,folders:meta.folders||[],layout};
+  }
+  async function executable(name,program,files){
+    need(projectName(name),'Invalid project name');
+    const entries=new Map([['program.cbc',encode('CVM1\n'+JSON.stringify(program))],
+      ...[...files].filter(([key])=>key.startsWith('assets/'))]);
+    const integrity=[];
+    for(const [key,bytes] of entries) integrity.push([key,await hash(bytes)]);
+    return zip(new Map([['project.json',json({format:'Valid Charge',version:1,name,integrity})],...entries]));
+  }
+  async function openExecutable(bytes){
+    const files=await unzip(bytes), meta=readJSON(files.get('project.json'));
+    need(meta.format==='Valid Charge' && meta.version===1 && projectName(meta.name),'Expected a compiled .vcharge package');
+    files.delete('project.json');
+    need(files.has('program.cbc') && [...files.keys()].every(k=>k==='program.cbc'||k.startsWith('assets/')) &&
+      Array.isArray(meta.integrity) && meta.integrity.length===files.size,'Incomplete executable package');
+    const seen=new Set();
+    for(const [key,digest] of meta.integrity){
+      need(!seen.has(key) && files.has(key) && digest===await hash(files.get(key)),'Executable integrity check failed');
+      seen.add(key);
+    }
+    const code=decode(files.get('program.cbc'));
+    need(code.startsWith('CVM1\n') && code.length<=4*1024*1024,'Invalid CVM instruction format');
+    files.delete('program.cbc');
+    const program=JSON.parse(code.slice(5));
+    ChargeLanguage.verify(program,files);
+    return {name:meta.name,program,files};
+  }
+  return {encode,decode,source,openSource,executable,openExecutable,pathOK,projectName,need,limit};
+})();
+
+const ChargeLanguage = (() => {
+  const O=Object.freeze({VALUE:1, READ:2, MATH:3, CALL:4, BUILTIN:5, SET:16, SEND:17,
+    DO:18, TEST:19, LOOP:20, RETURN:21, LOG:22, START:23, HOST:24});
+  const types=['NUMBER','TEXT','FLAG','COLOR','NUMBERS','TEXTS'];
+  const colors=Object.freeze({WHITE:'#ffffff',BLACK:'#000000',CYAN:'#62edff',BLUE:'#52a0ff',
+    LIME:'#bfff57',PINK:'#ff68a6',RED:'#f75662',GOLD:'#ffc766',SLATE:'#182644',VIOLET:'#a18aff'});
+  const props=Object.freeze({CONTENT:'TEXT', INK:'COLOR', FILL:'COLOR', SCALE:'NUMBER',
+    X:'NUMBER', Y:'NUMBER', Z:'NUMBER', WIDTH:'NUMBER', HEIGHT:'NUMBER', DEPTH:'NUMBER',
+    TURN:'NUMBER', VISIBLE:'FLAG', ASSET:'TEXT'});
+  const widgets=['Label','Button','Box','Orb','Sprite','Scene','Cube','Mesh','Field'];
+  const events=Object.freeze({TICK:'NUMBER',KEY:'TEXT',FILE_INPUT:'TEXT',NET_INPUT:'TEXT',NET_STATE:'TEXT'});
+  const effects=Object.freeze({TONE:['AUDIO','NUMBER','NUMBER'],PLAY:['AUDIO','TEXT'],
+    STASH:['STORAGE','TEXT','TEXT'],SAVE_FILE:['FILES','TEXT','TEXT'],PICK_FILE:['FILES'],
+    SOCKET:['NETWORK','TEXT'],WIRE:['NETWORK','TEXT'],MQTT_OPEN:['NETWORK','TEXT','TEXT'],
+    SUBSCRIBE:['NETWORK','TEXT'],PUBLISH:['NETWORK','TEXT','TEXT'],DISCONNECT:['NETWORK']});
+  const intrinsic=Object.freeze({RANDOM:[['NUMBER','NUMBER'],'NUMBER',(a,b)=>a+Math.random()*(b-a)],
+    ABS:[['NUMBER'],'NUMBER',Math.abs], ROOT:[['NUMBER'],'NUMBER',Math.sqrt],
+    ROUND:[['NUMBER'],'NUMBER',Math.round], SINE:[['NUMBER'],'NUMBER',Math.sin],
+    COSINE:[['NUMBER'],'NUMBER',Math.cos], CLAMP:[['NUMBER','NUMBER','NUMBER'],'NUMBER',(x,a,b)=>Math.min(b,Math.max(a,x))],
+    DISTANCE:[['NUMBER','NUMBER','NUMBER','NUMBER'],'NUMBER',(x,y,a,b)=>Math.hypot(x-a,y-b)],
+    NEAR:[['NUMBER','NUMBER','NUMBER','NUMBER','NUMBER'],'FLAG',(x,y,a,b,r)=>Math.hypot(x-a,y-b)<=r],
+    BOUNCE:[['NUMBER','NUMBER'],'NUMBER',(v,d)=>-v*d],
+    GRAVITY:[['NUMBER','NUMBER','NUMBER'],'NUMBER',(speed,accel,millis)=>speed+accel*millis/1000],
+    OVERLAP:[['NUMBER','NUMBER','NUMBER','NUMBER','NUMBER','NUMBER','NUMBER','NUMBER'],'FLAG',
+      (a,b,w,h,x,y,u,v)=>a<x+u&&a+w>x&&b<y+v&&b+h>y],
+    CHASE:[['NUMBER','NUMBER','NUMBER'],'NUMBER',(from,to,step)=>from+Math.sign(to-from)*Math.min(Math.abs(to-from),Math.abs(step))],
+    NUMBER_RACK:['NUMBER','NUMBERS',(...items)=>items], TEXT_RACK:['TEXT','TEXTS',(...items)=>items],
+    NUM_AT:[['NUMBERS','NUMBER'],'NUMBER',(items,i)=>items[Math.trunc(i)]??0],
+    TEXT_AT:[['TEXTS','NUMBER'],'TEXT',(items,i)=>items[Math.trunc(i)]??''],
+    NUM_COUNT:[['NUMBERS'],'NUMBER',items=>items.length], TEXT_COUNT:[['TEXTS'],'NUMBER',items=>items.length],
+    NUM_PUSH:[['NUMBERS','NUMBER'],'NUMBERS',(items,item)=>[...items,item]],
+    TEXT_PUSH:[['TEXTS','TEXT'],'TEXTS',(items,item)=>[...items,item]],
+    SPLIT:[['TEXT','TEXT'],'TEXTS',(value,sep)=>value.split(sep,257)],
+    WEAVE:[['TEXTS','TEXT'],'TEXT',(items,sep)=>items.join(sep)],
+    SIZE:[['TEXT'],'NUMBER',s=>s.length],
+    PIECE:[['TEXT','NUMBER','NUMBER'],'TEXT',(s,a,b)=>s.slice(a,b)], DIGITS:[['TEXT'],'NUMBER',Number],
+    WORDS:[['NUMBER'],'TEXT',String], RECALL:[['TEXT'],'TEXT',null]});
+  const precedence=Object.freeze({'|:':1,'&:':2,'=?':3,'!?':3,'>?':3,'<?':3,'>=?':3,'<=?':3,
+    '++':4,'+-':5,'-+':5,'**:':6,'//:':6,'%%:':6});
+  const reserved=new Set(('CHAMBER CORE CELL CRYSTAL SPARK IGNITE GATE LINK PULSE CATCH SHIFT CHECK OTHERWISE CYCLE YIELD CANVAS COAT FORGE AWAKEN SEAL IN OUT GIVES NOTE PERMIT CALL ON OFF TAP AUDIO STORAGE FILES NETWORK DEPEND').split(' ')
+    .concat(types,Object.keys(events),Object.keys(effects),Object.keys(intrinsic),Object.keys(colors),Object.keys(props),widgets));
+  const own=(record,key)=>Object.hasOwn(record,key);
+  const ident=value=>typeof value==='string' && /^[A-Za-z_][A-Za-z_0-9]{0,63}$/.test(value) && !reserved.has(value) &&
+    !['__proto__','prototype','constructor'].includes(value);
+  const fail=(at,message)=>{ const e=Error(message); e.at=at; throw e; };
+  const guard=(value,at,message)=>{if(!value)fail(at,message);};
+  function lex(source,file){
+    guard(source.length<=512*1024,[file,1,1],'Source file exceeds 512 Ki characters');
+    const pattern=/\s+|--.*|"(?:[^"\\\x00-\x1F]|\\["\\nrt])*"|(?:-?[0-9]+(?:\.[0-9]+)?)|[A-Za-z_][A-Za-z_0-9]*|>=\?|<=\?|\*\*:|\/\/:|%%:|::|>>|<~|<\+|<\-|\+\+|\+\-|-\+|=\?|!\?|>\?|<\?|&:|\|:|[\[\].@,]/y;
+    return source.split(/\r?\n/).flatMap((raw,index)=>{
+      const tokens=[];
+      for(let i=0;i<raw.length;){
+        pattern.lastIndex=i;
+        const match=pattern.exec(raw);
+        guard(match,[file,index+1,i+1],'Unexpected character or malformed text literal');
+        const value=match[0];
+        if(!/^\s|^--/.test(value)) tokens.push(value);
+        guard(tokens.length<=512,[file,index+1,i+1],'Line exceeds 512 tokens');
+        i=pattern.lastIndex;
+      }
+      return tokens.length?[{tokens,at:[file,index+1,raw.indexOf(tokens[0])+1]}]:[];
+    });
+  }
+  function parse(files){
+    const entries=[...files];
+    guard(entries.length<=256&&entries.reduce((size,[,data])=>size+data.length,0)<=1024*1024,
+      ['project.json',1,1],'Source exceeds 256 files or 1 Mi characters');
+    const tree={chambers:[],core:null};
+    for(const [file,source] of entries){
+      const lines=lex(source,file);
+      let head=0, depth=0;
+      function row(){
+        const {tokens,at}=lines[head++]||{tokens:[],at:[file,(lines.at(-1)?.at[1]||0)+1,1]};
+        let index=0;
+        const peek=()=>tokens[index], take=()=>tokens[index++];
+        const expect=value=>guard(take()===value,at,'Expected '+value);
+        const name=()=>{const value=take();guard(ident(value),at,'Expected an identifier');return value;};
+        const end=()=>guard(!peek(),at,'Unexpected token '+peek());
+        const ref=()=>{const first=name();if(peek()!=='.')return first;take();const second=take();
+          guard(ident(second)||own(props,second),at,'Invalid reference');return first+'.'+second;};
+        function list(read){
+          const values=[];expect('[');
+          if(peek()!==']') {
+            values.push(read());
+            while(peek()===','){take();values.push(read());}
+          }
+          expect(']');return values;
+        }
+        function expr(min=1,nesting=0){
+          guard(nesting<=64,at,'Expression nesting limit');
+          const token=peek(); let left;
+          if(token==='['){take();left=expr(1,nesting+1);expect(']');}
+          else if(token==='CALL'){take();left=[O.CALL,name(),list(()=>expr(1,nesting+1))];}
+          else if(own(intrinsic,token)){take();left=[O.BUILTIN,token,list(()=>expr(1,nesting+1))];}
+          else if(token?.startsWith('"')){take();left=[O.VALUE,'TEXT',JSON.parse(token)];}
+          else if(/^-?\d/.test(token)){take();left=[O.VALUE,'NUMBER',Number(token)];}
+          else if(token==='ON'||token==='OFF'){take();left=[O.VALUE,'FLAG',token==='ON'];}
+          else if(own(colors,token)){take();left=[O.VALUE,'COLOR',colors[token]];}
+          else left=[O.READ,ref()];
+          while(own(precedence,peek()) && precedence[peek()]>=min){
+            const op=take(); left=[O.MATH,op,left,expr(precedence[op]+1,nesting+1)];
+          }
+          return left;
+        }
+        return {at,peek,take,expect,name,end,ref,list,expr};
+      }
+      function block(read,stops=['SEAL']){
+        depth++;guard(depth<=24,lines[head]?.at,'Block nesting limit');
+        const output=[];
+        while(head<lines.length&&!stops.includes(lines[head].tokens[0])) output.push(read(row()));
+        guard(head<lines.length,[file,(lines.at(-1)?.at[1]||0)+1,1],'Missing SEAL');
+        depth--;return output;
+      }
+      function close(){const r=row();r.expect('SEAL');r.end();}
+      function body(){const code=block(statement);close();return code;}
+      function statement(r){
+        const {at,peek,take,expect,name,end,ref,list,expr}=r;
+        const word=take();let code;
+        switch(word){
+          case 'SHIFT': code=[O.SET,ref(),take(),expr()];break;
+          case 'PULSE': {const gate=name();expect('@');code=[O.SEND,gate,expr()];break;}
+          case 'IGNITE': {
+            const target=ref();let args=[];
+            if(peek()==='@'){
+              take();args.push(expr());while(peek()===','){take();args.push(expr());}
+            }
+            code=[O.DO,target,args];break;
+          }
+          case 'CHECK': {
+            const condition=expr();expect('::');end();
+            const yes=block(statement,['SEAL','OTHERWISE']);let no=[];
+            if(lines[head].tokens[0]==='OTHERWISE'){const alt=row();alt.take();alt.expect('::');alt.end();no=block(statement);}
+            close();return [at,O.TEST,condition,yes,no];
+          }
+          case 'CYCLE': {const times=expr();expect('::');end();return [at,O.LOOP,times,body()];}
+          case 'YIELD': code=[O.RETURN,expr()];break;
+          case 'NOTE': expect('@');code=[O.LOG,expr()];break;
+          case 'AWAKEN': code=[O.START,name()];break;
+          default:
+            guard(own(effects,word),at,'Unknown statement '+word);
+            code=[O.HOST,word,list(()=>expr())];
+        }
+        end();return [at,...code];
+      }
+      function chamber(r){
+        const c={at:r.at,name:r.name(),cells:[],gates:[],ops:[],hooks:[],objects:[],coats:[],permissions:[],dependencies:[]};
+        r.expect('::');r.end();
+        block(d=>{
+          const {at,take,peek,expect,name,end,expr,list}=d;
+          const word=take();
+          switch(word){
+            case 'CELL': case 'CRYSTAL': {const key=name();expect('::');const type=take();expect('@');
+              c.cells.push([at,key,type,word==='CELL',expr()]);break;}
+            case 'GATE': {const key=name();expect('::');c.gates.push([at,key,take(),take()]);break;}
+            case 'SPARK': {
+              const key=name(),params=list(()=>{const p=name();expect('::');return [p,take()];});
+              let result=null;if(peek()==='GIVES'){take();result=take();}
+              expect('::');end();c.ops.push([at,key,params,result,body()]);return;
+            }
+            case 'CATCH': {
+              let event=take();
+              guard(ident(event)||own(events,event),at,'Invalid event name');
+              if(peek()==='.'){take();expect('TAP');event+='.TAP';}
+              const params=list(name);expect('::');end();c.hooks.push([at,event,params,body()]);return;
+            }
+            case 'PERMIT': c.permissions.push(take());break;
+            case 'DEPEND': c.dependencies.push([at,name()]);break;
+            case 'CANVAS':
+              name();expect('::');end();
+              block(v=>{
+                const command=v.take();
+                if(command==='FORGE'){const kind=v.take();v.expect('::');c.objects.push([v.at,v.name(),kind]);v.end();return;}
+                guard(command==='COAT',v.at,'Expected FORGE or COAT');
+                const target=v.name();v.expect('::');v.end();
+                const style=block(p=>{const key=p.take();p.expect('@');const value=p.expr();p.end();return [p.at,key,value];});
+                c.coats.push([v.at,target,style]);close();
+              });
+              close();return;
+            default: fail(at,'Unknown CHAMBER declaration '+word);
+          }
+          end();
+        });
+        close();return c;
+      }
+      while(head<lines.length){
+        const r=row(), kind=r.take();
+        if(kind==='CHAMBER') tree.chambers.push(chamber(r));
+        else {
+          guard(kind==='CORE'&&!tree.core,r.at,'Expected CHAMBER or a single CORE');
+          const core={at:r.at,name:r.name(),links:[],code:[]};
+          r.expect('::');r.end();
+          block(line=>{
+            if(line.peek()==='LINK'){
+              line.take();const from=line.ref();line.expect('>>');const to=line.ref();line.end();
+              core.links.push([line.at,from,to]);
+            } else core.code.push(statement(line));
+          });
+          close();tree.core=core;
+        }
+      }
+    }
+    return tree;
+  }
+  function calculate(op,a,b){
+    switch(op){
+      case '|:': return a||b; case '&:':return a&&b; case '=?':return a===b; case '!?':return a!==b;
+      case '>?':return a>b; case '<?':return a<b; case '>=?':return a>=b; case '<=?':return a<=b;
+      case '++':return a+b; case '+-':return a+b; case '-+':return a-b; case '**:':return a*b;
+      case '//:':return a/b; case '%%:':return a%b;
+    }
+  }
+  function metadata(program) {
+    return new Map(program.chambers.map(c=>[c.name,{
+      chamber:c,cells:new Map(c.cells.map(x=>[x[1],x])),gates:new Map(c.gates.map(x=>[x[1],x])),
+      ops:new Map(c.ops.map(x=>[x[1],x])),objects:new Map(c.objects.map(x=>[x[1],x]))
+    }]));
+  }
+  function verify(program,files=new Map()){
+    const generic=['program.cbc',1,1];
+    const location=at=>Array.isArray(at)&&at.length===3&&typeof at[0]==='string'&&at[0].length<=200 &&
+      Number.isInteger(at[1])&&at[1]>0&&Number.isInteger(at[2])&&at[2]>0;
+    const schema=(ok,at,msg)=>guard(ok,location(at)?at:generic,msg);
+    const array=(value,max=10000)=>Array.isArray(value)&&value.length<=max;
+    const item=(value,length)=>Array.isArray(value)&&value.length===length&&location(value[0]);
+    const typeOk=t=>types.includes(t);
+    const same=(actual,expected,at)=>schema(actual===expected,at,'Expected '+expected+', got '+actual);
+    const literal=(type,v)=>type==='NUMBER'?typeof v==='number'&&Number.isFinite(v):type==='FLAG'?typeof v==='boolean':
+      type==='TEXT'?typeof v==='string'&&v.length<=65536:type==='COLOR'&&typeof v==='string'&&/^#[a-f\d]{6}$/i.test(v);
+    const permissions=['AUDIO','STORAGE','FILES','NETWORK'];
+    schema(program?.version===1 && program.core && location(program.core.at) && ident(program.core.name) &&
+      array(program.chambers,128) && array(program.core.links,2048) && array(program.core.code),generic,'Missing CORE or invalid program structure');
+    const names=new Set();
+    for(const c of program.chambers){
+      schema(c&&location(c.at)&&ident(c.name)&&!names.has(c.name),c?.at,'Invalid or duplicate chamber');
+      names.add(c.name);
+      for(const key of ['cells','gates','ops','hooks','objects','coats','permissions','dependencies'])
+        schema(array(c[key],512),c.at,'Invalid '+key+' table');
+      schema(c.permissions.every(p=>permissions.includes(p)) && new Set(c.permissions).size===c.permissions.length,c.at,'Invalid or duplicate permission');
+      const members=new Set();
+      for(const [group,length] of [['cells',5],['gates',4],['ops',5],['objects',3]]){
+        for(const entry of c[group]){
+          schema(item(entry,length)&&ident(entry[1])&&!members.has(entry[1]),entry?.[0]||c.at,'Invalid or duplicate chamber member');
+          members.add(entry[1]);
+        }
+      }
+      for(const [at,,type,mutable] of c.cells) schema(typeOk(type)&&typeof mutable==='boolean',at,'Invalid CELL type');
+      for(const [at,,dir,type] of c.gates) schema(['IN','OUT'].includes(dir)&&typeOk(type),at,'Invalid GATE');
+      for(const [at,,kind] of c.objects) schema(widgets.includes(kind),at,'Unknown object kind '+kind);
+      for(const [at,,params,result] of c.ops){
+        schema(array(params,32)&&params.every(p=>array(p,2)&&p.length===2&&ident(p[0])&&typeOk(p[1])) &&
+          new Set(params.map(p=>p[0])).size===params.length&&(result===null||typeOk(result)),at,'Invalid SPARK signature');
+      }
+    }
+    const meta=metadata(program), seenLinks=new Set(), incoming=new Set(), peers=new Map(), warnings=[];
+    const parts=target=>typeof target==='string'&&target.length<=130?target.split('.'):[];
+    for(const link of program.core.links){
+      schema(item(link,3),program.core.at,'Malformed link');
+      const [at,from,to]=link, a=parts(from), b=parts(to);
+      const out=meta.get(a[0])?.gates.get(a[1]), input=meta.get(b[0])?.gates.get(b[1]);
+      schema(a.length===2&&b.length===2&&out?.[2]==='OUT'&&input?.[2]==='IN',at,'LINK requires an existing OUT and IN gate');
+      same(out[3],input[3],at);const key=from+' >> '+to;
+      schema(!seenLinks.has(key),at,'Duplicate LINK');seenLinks.add(key);incoming.add(to);
+      if(!peers.has(b[0]))peers.set(b[0],new Set());
+      peers.get(b[0]).add(a[0]);
+    }
+    function operation(target,scope,at){
+      const p=parts(target);
+      const value=scope? p.length===1&&scope.ops.get(p[0]) : p.length===2&&meta.get(p[0])?.ops.get(p[1]);
+      schema(value,at,'Unknown or inaccessible SPARK '+target);return value;
+    }
+    function expression(code,scope,params,at,depth=0){
+      schema(depth<=96&&array(code,4)&&code.length>=2,at,'Malformed or too deeply nested expression');
+      const [op,x,y,z]=code, read=k=>expression(k,scope,params,at,depth+1);
+      const args=(provided,expected)=>{
+        schema(array(provided,32)&&provided.length===expected.length,at,'Incorrect argument count');
+        provided.forEach((arg,i)=>same(read(arg),expected[i],at));
+      };
+      switch(op){
+        case O.VALUE: schema(code.length===3&&literal(x,y),at,'Invalid literal');return x;
+        case O.READ: {
+          const p=parts(x);
+          let type=p.length===1?(params.get(x)||scope?.cells.get(x)?.[2]):
+            p.length===2&&scope?.objects.has(p[0])&&own(props,p[1])?props[p[1]]:null;
+          schema(code.length===2&&type,at,'Unknown or inaccessible value '+x);return type;
+        }
+        case O.MATH: {
+          schema(code.length===4&&own(precedence,x),at,'Unknown operator');
+          const a=read(y),b=read(z);
+          if(x==='=?'||x==='!?'){same(a,b,at);schema(!['TEXTS','NUMBERS'].includes(a),at,'Compare individual rack entries');return 'FLAG';}
+          const t=x==='++'?'TEXT': x==='|:'||x==='&:'?'FLAG':'NUMBER';
+          same(a,t,at);same(b,t,at);
+          return x.includes('?')?'FLAG':t;
+        }
+        case O.CALL: {
+          const routine=operation(x,scope,at);
+          schema(code.length===3&&routine[3],at,'CALL requires a SPARK with GIVES');
+          args(y,routine[2].map(p=>p[1]));return routine[3];
+        }
+        case O.BUILTIN: {
+          schema(code.length===3&&own(intrinsic,x),at,'Unknown intrinsic');
+          if(x==='RECALL')schema(scope?.chamber.permissions.includes('STORAGE'),at,'RECALL requires PERMIT STORAGE');
+          const spec=intrinsic[x][0];
+          if(typeof spec==='string'){schema(array(y,32),at,'Rack constructor allows up to 32 arguments');y.forEach(arg=>same(read(arg),spec,at));}
+          else args(y,spec);
+          return intrinsic[x][1];
+        }
+        default: fail(at,'Unknown expression opcode '+op);
+      }
+    }
+    function codeBlock(code,scope,params,result,origin,depth=0){
+      schema(depth<=24&&array(code),origin,'Invalid instruction block');
+      let returns=false;
+      for(const line of code){
+        schema(array(line,5)&&line.length>=2&&location(line[0]),origin,'Malformed instruction');
+        const [at,op,x,y,z]=line, read=k=>expression(k,scope,params,at);
+        const arity=count=>schema(line.length===count,at,'Incorrect instruction size');
+        const args=(values,expected)=>{
+          schema(array(values,32)&&values.length===expected.length,at,'Incorrect argument count');
+          values.forEach((arg,i)=>same(read(arg),expected[i],at));
+        };
+        switch(op){
+          case O.SET: {
+            arity(5); const p=parts(x), cell=scope?.cells.get(x);
+            const property=p.length===2&&scope?.objects.has(p[0])&&own(props,p[1])?p[1]:null;
+            schema((cell?.[3]&&!params.has(x))||property,at,'SHIFT requires a local mutable CELL or object property');
+            schema(['<~','<+','<-'].includes(y),at,'Invalid SHIFT operator');
+            const dst=property?props[property]:cell[2], actual=read(z);
+            if(y!=='<~'){same(dst,'NUMBER',at);same(actual,'NUMBER',at);}
+            else if(!(property==='CONTENT'&&['NUMBER','FLAG','COLOR'].includes(actual)))same(actual,dst,at);
+            break;
+          }
+          case O.SEND: {
+            arity(4); const gate=scope?.gates.get(x);
+            schema(gate?.[2]==='OUT',at,'PULSE requires a local OUT gate');same(read(y),gate[3],at);break;
+          }
+          case O.DO: arity(4);schema(scope||depth===0,at,'CORE IGNITE belongs at top level');args(y,operation(x,scope,at)[2].map(p=>p[1]));break;
+          case O.TEST: {
+            arity(5);same(read(x),'FLAG',at);
+            const a=codeBlock(y,scope,params,result,at,depth+1),b=codeBlock(z,scope,params,result,at,depth+1);
+            returns=returns||(a&&b);break;
+          }
+          case O.LOOP: arity(4);same(read(x),'NUMBER',at);codeBlock(y,scope,params,result,at,depth+1);break;
+          case O.RETURN: arity(3);schema(result,at,'YIELD requires SPARK GIVES');same(read(x),result,at);returns=true;break;
+          case O.LOG: arity(3);read(x);break;
+          case O.START: arity(3);schema(!scope&&depth===0&&meta.has(x),at,'AWAKEN requires a chamber in the top-level CORE');break;
+          case O.HOST: {
+            arity(4);schema(own(effects,x),at,'Unknown host instruction');
+            const [permission,...spec]=effects[x];
+            schema(scope?.chamber.permissions.includes(permission),at,x+' requires PERMIT '+permission);
+            args(y,spec);break;
+          }
+          default: fail(at,'Unknown statement opcode '+op);
+        }
+      }
+      return returns;
+    }
+    const awakened=new Set();
+    let scenes=0;
+    for(const line of program.core.code){
+      if(line?.[1]===O.START){
+        schema(!awakened.has(line[2]),line[0],'Duplicate AWAKEN');awakened.add(line[2]);
+      }
+      if(line?.[1]===O.DO) schema(awakened.has(parts(line[2])[0]),line[0],'AWAKEN the chamber before IGNITE');
+    }
+    codeBlock(program.core.code,null,new Map(),null,program.core.at);
+    for(const c of program.chambers){
+      const scope=meta.get(c.name), noParams=new Map();
+      const required=new Set();
+      for(const dependency of c.dependencies){
+        schema(item(dependency,2),c.at,'Malformed chamber dependency');
+        const [at,source]=dependency;
+        schema(meta.has(source)&&source!==c.name&&!required.has(source),at,'Invalid or duplicate DEPEND');
+        schema(peers.get(c.name)?.has(source),at,'DEPEND '+source+' requires an incoming LINK');
+        schema(!awakened.has(c.name)||awakened.has(source),at,'AWAKEN dependency '+source+' in CORE');
+        required.add(source);
+      }
+      if(awakened.has(c.name))scenes+=c.objects.filter(x=>x[2]==='Scene').length;
+      schema(scenes<=4,c.at,'An application can awaken up to four WebGL scenes');
+      for(const [at,,type,,init] of c.cells) same(expression(init,null,noParams,at),type,at);
+      for(const coat of c.coats){
+        schema(item(coat,3)&&scope.objects.has(coat[1])&&array(coat[2],128),coat?.[0]||c.at,'Invalid COAT target');
+        const used=new Set();
+        for(const style of coat[2]){
+          schema(item(style,3)&&own(props,style[1])&&!used.has(style[1]),style?.[0]||coat[0],'Invalid or duplicate COAT property');
+          const [at,key,value]=style;used.add(key);
+          const actual=expression(value,null,noParams,at);
+          if(key!=='CONTENT'||actual!=='NUMBER')same(actual,props[key],at);
+          if(key==='ASSET'&&value[0]===O.VALUE&&value[2])schema(files.has(value[2]),at,'Missing asset '+value[2]);
+        }
+      }
+      for(const [at,,params,result,code] of c.ops){
+        const returns=codeBlock(code,scope,new Map(params),result,at);
+        schema(!result||returns,at,'A SPARK with GIVES must YIELD on every path');
+      }
+      const hooks=new Set();
+      for(const hook of c.hooks){
+        schema(item(hook,4),c.at,'Malformed CATCH');
+        const [at,name,params,code]=hook;const p=parts(name),gate=scope.gates.get(name);
+        const built=own(events,name),tap=p.length===2&&p[1]==='TAP'&&scope.objects.has(p[0]);
+        const paramType=built?events[name]:tap?'TEXT':gate?.[2]==='IN'?gate[3]:null;
+        schema(paramType&&!hooks.has(name)&&array(params,1)&&params.every(ident),at,'Invalid or duplicate CATCH event');
+        if(name==='FILE_INPUT')schema(c.permissions.includes('FILES'),at,'FILE_INPUT requires PERMIT FILES');
+        if(name==='NET_INPUT'||name==='NET_STATE')schema(c.permissions.includes('NETWORK'),at,'Network events require PERMIT NETWORK');
+        hooks.add(name);codeBlock(code,scope,new Map(params.map(p=>[p,paramType])),null,at);
+      }
+      if(!awakened.has(c.name))warnings.push([c.at,c.name+' is never awakened']);
+      for(const [at,key,dir] of c.gates){
+        if(dir==='IN'&&!incoming.has(c.name+'.'+key)) warnings.push([at,'Unlinked input '+c.name+'.'+key]);
+        if(dir==='IN'&&incoming.has(c.name+'.'+key)&&!hooks.has(key)) warnings.push([at,'No CATCH for linked input '+c.name+'.'+key]);
+      }
+    }
+    return warnings;
+  }
+  function optimize(program){
+    function fold(code){
+      switch(code[0]){
+        case O.MATH: {
+          const [opcode,op,left,right]=code,a=fold(left),b=fold(right);
+          if(a[0]===O.VALUE&&b[0]===O.VALUE){
+            const value=calculate(op,a[2],b[2]);
+            const type={string:'TEXT',boolean:'FLAG',number:'NUMBER'}[typeof value];
+            if(typeof value==='number'?Number.isFinite(value):typeof value!=='string'||value.length<=65536)
+              return [O.VALUE,type,value];
+          }
+          return [opcode,op,a,b];
+        }
+        case O.CALL: case O.BUILTIN:return [code[0],code[1],code[2].map(fold)];
+        default:return code;
+      }
+    }
+    function block(lines){
+      return lines.map(([at,op,x,y,z])=>{
+        switch(op){
+          case O.SET: return [at,op,x,y,fold(z)];
+          case O.SEND:return [at,op,x,fold(y)];
+          case O.DO:case O.HOST:return [at,op,x,y.map(fold)];
+          case O.TEST:return [at,op,fold(x),block(y),block(z)];
+          case O.LOOP:return [at,op,fold(x),block(y)];
+          case O.RETURN:case O.LOG:return [at,op,fold(x)];
+          default:return [at,op,x];
+        }
+      });
+    }
+    for(const c of program.chambers){
+      c.cells=c.cells.map(([at,n,t,m,v])=>[at,n,t,m,fold(v)]);
+      c.coats=c.coats.map(([at,n,style])=>[at,n,style.map(([loc,k,v])=>[loc,k,fold(v)])]);
+      c.ops=c.ops.map(([at,n,p,t,v])=>[at,n,p,t,block(v)]);
+      c.hooks=c.hooks.map(([at,n,p,v])=>[at,n,p,block(v)]);
+    }
+    program.core.code=block(program.core.code);
+    return program;
+  }
+  function compile(sources,assets){
+    const tree=parse(sources);
+    const program={version:1,chambers:tree.chambers,core:tree.core};
+    const warnings=verify(program,assets);
+    return {program:optimize(program),warnings};
+  }
+  return {O,props,widgets,events,effects,intrinsic,reserved,parse,compile,verify,calculate,fail,lex};
+})();
+
+const ChargeRender = (() => {
+  const shape=[
+    -1,-1,1, 1,-1,1, 1,1,1, -1,-1,1, 1,1,1, -1,1,1,
+    1,-1,-1, -1,-1,-1, -1,1,-1, 1,-1,-1, -1,1,-1, 1,1,-1,
+    -1,-1,-1, -1,-1,1, -1,1,1, -1,-1,-1, -1,1,1, -1,1,-1,
+    1,-1,1, 1,-1,-1, 1,1,-1, 1,-1,1, 1,1,-1, 1,1,1,
+    -1,1,1, 1,1,1, 1,1,-1, -1,1,1, 1,1,-1, -1,1,-1,
+    -1,-1,-1, 1,-1,-1, 1,-1,1, -1,-1,-1, 1,-1,1, -1,-1,1
+  ];
+  function scene(canvas,error){
+    const gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});
+    if(!gl){error('WebGL is unavailable on this device.'); return {draw(){},close(){}};}
+    const program=gl.createProgram();
+    for(const [type,source] of [
+      [gl.VERTEX_SHADER,'attribute vec3 p; uniform vec3 pos,dim; uniform vec2 spin,screen; varying float shade; void main(){vec3 q=p*dim; float x=q.x*spin.x+q.z*spin.y; float z=q.z*spin.x-q.x*spin.y; vec3 r=vec3(x+pos.x,q.y*.92-z*.39+pos.y,q.y*.39+z*.92+pos.z+8.); float w=max(.2,r.z); gl_Position=vec4(r.xy*screen,1.02*w-.5,w); shade=.68+.22*p.y+.10*p.x;}'],
+      [gl.FRAGMENT_SHADER,'precision mediump float; uniform vec3 tint; varying float shade; void main(){gl_FragColor=vec4(tint*shade,1.);}']
+    ]){
+      const shader=gl.createShader(type);gl.shaderSource(shader,source);gl.compileShader(shader);
+      if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error('WebGL shader initialization failed');
+      gl.attachShader(program,shader);gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('WebGL program initialization failed');
+    gl.useProgram(program);
+    const point=gl.getAttribLocation(program,'p'), uniforms=Object.fromEntries(
+      ['pos','dim','spin','screen','tint'].map(key=>[key,gl.getUniformLocation(program,key)]));
+    const buffers=new Map();
+    function buffer(vertices){
+      if(!buffers.has(vertices)){
+        const id=gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER,id);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+        buffers.set(vertices,id);
+      }
+      return buffers.get(vertices);
+    }
+    function draw(objects,fill,mesh){
+      if(gl.isContextLost()) return;
+      if(!canvas.clientWidth||!canvas.clientHeight)return;
+      const width=Math.min(1280,Math.round(canvas.clientWidth*Math.min(1.5,globalThis.devicePixelRatio||1)));
+      const height=Math.min(900,Math.round(canvas.clientHeight*Math.min(1.5,globalThis.devicePixelRatio||1)));
+      if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+      gl.viewport(0,0,width,height);gl.enable(gl.DEPTH_TEST);
+      gl.clearColor(...rgb(fill),1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.uniform2f(uniforms.screen,3*height/width,3);gl.enableVertexAttribArray(point);
+      const used=new Set();
+      for(const {kind,values:v} of objects){
+        if(!v.VISIBLE)continue;
+        const vertices=kind==='Mesh'?mesh(v.ASSET):shape;
+        if(!vertices)continue;
+        const angle=v.TURN*Math.PI/180;
+        gl.uniform3f(uniforms.pos,v.X,v.Y,v.Z);
+        gl.uniform3f(uniforms.dim,v.WIDTH/2,v.HEIGHT/2,v.DEPTH/2);
+        gl.uniform2f(uniforms.spin,Math.cos(angle),Math.sin(angle));
+        gl.uniform3f(uniforms.tint,...rgb(v.FILL));
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer(vertices));
+        used.add(vertices);
+        gl.vertexAttribPointer(point,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,vertices.length/3);
+      }
+      for(const [key,id] of buffers)if(!used.has(key)){gl.deleteBuffer(id);buffers.delete(key);}
+    }
+    return {draw,close(){for(const id of buffers.values())gl.deleteBuffer(id);gl.deleteProgram(program);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();}};
+  }
+  const rgb=color=>[1,3,5].map(i=>parseInt(color.slice(i,i+2),16)/255);
+  const mime=Object.freeze({png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',
+    mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',m4a:'audio/mp4',webm:'audio/webm'});
+  function create(container,files,dispatch,report){
+    const urls=new Map(), meshes=new Map(), groups=new Map();
+    const root=document.createElement('div');root.className='cvm-surface';
+    container.replaceChildren(root);
+    let dirty=true,lastWidth=0,lastHeight=0;
+    function asset(path,kind){
+      const type=mime[path.split('.').at(-1).toLowerCase()];
+      if(!files.has(path)||!type?.startsWith(kind+'/'))throw Error('Unsupported or missing '+kind+' asset '+path);
+      if(!urls.has(path))urls.set(path,URL.createObjectURL(new Blob([files.get(path)],{type})));
+      return urls.get(path);
+    }
+    function mesh(path){
+      if(!path)return null;
+      if(!meshes.has(path)){
+        if(!files.has(path)||!path.endsWith('.mesh')||files.get(path).length>512*1024)throw Error('Expected an imported .mesh triangle asset');
+        const vertices=JSON.parse(ChargePackage.decode(files.get(path)));
+        if(!Array.isArray(vertices)||!vertices.length||vertices.length%9||vertices.length>27000||
+          !vertices.every(n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<=1000))throw Error('Invalid .mesh triangle data');
+        meshes.set(path,vertices);
+      }
+      return meshes.get(path);
+    }
+    function add(chamber,name,kind){
+      if(!groups.has(chamber))groups.set(chamber,[]);
+      const three=kind==='Cube'||kind==='Mesh';
+      const tag={Label:'div',Button:'button',Box:'div',Orb:'div',Sprite:'img',Scene:'canvas',Field:'input'}[kind];
+      const node=three?null:document.createElement(tag);
+      const values={CONTENT:'',INK:'#ffffff',FILL:kind==='Label'||kind==='Sprite'?'#10192b':'#223656',SCALE:18,
+        X:16,Y:16,Z:0,WIDTH:three?1:kind==='Scene'?320:kind==='Orb'?32:160,
+        HEIGHT:three?1:kind==='Scene'?220:kind==='Orb'?32:48,DEPTH:1,TURN:0,VISIBLE:true,ASSET:''};
+      if(three){values.X=0;values.Y=0;}
+      if(node){
+        node.className='cvm-object cvm-'+kind.toLowerCase();root.append(node);
+        if(kind==='Sprite')node.alt='';
+        if(kind==='Field'){
+          node.setAttribute('aria-label',name);node.maxLength=4096;
+          node.addEventListener('change',()=>{values.CONTENT=node.value;dispatch(chamber,name+'.TAP',node.value);});
+        }else node.addEventListener('click',()=>dispatch(chamber,name+'.TAP',values.CONTENT));
+      }
+      const object={name,kind,values,node,three,engine:null};
+      groups.get(chamber).push(object);dirty=true;return object;
+    }
+    function update(object,key,value){
+      if(key==='ASSET'&&value){
+        if(object.kind==='Sprite')asset(value,'image');
+        if(object.kind==='Mesh')mesh(value);
+      }
+      object.values[key]=value;dirty=true;
+    }
+    function flush(){
+      if(!dirty&&lastWidth===root.clientWidth&&lastHeight===root.clientHeight)return;
+      dirty=false;lastWidth=root.clientWidth;lastHeight=root.clientHeight;
+      for(const objects of groups.values()){
+        const models=objects.filter(object=>object.three);
+        for(const {node,kind,values:v} of objects){
+          if(!node)continue;
+          node.hidden=!v.VISIBLE;
+          Object.assign(node.style,{left:v.X+'px',top:v.Y+'px',width:Math.max(0,v.WIDTH)+'px',height:Math.max(0,v.HEIGHT)+'px',
+            color:v.INK,backgroundColor:kind==='Label'||kind==='Sprite'?'transparent':v.FILL,
+            fontSize:Math.min(400,Math.max(1,v.SCALE))+'px',transform:'rotate('+v.TURN+'deg)'});
+          if(kind==='Sprite'){
+            if(v.ASSET){const url=asset(v.ASSET,'image');if(node.src!==url)node.src=url;}
+            else node.removeAttribute('src');
+          }else if(kind==='Field'){if(node.value!==v.CONTENT&&document.activeElement!==node)node.value=v.CONTENT;}
+          else if(kind!=='Scene'&&node.textContent!==v.CONTENT)node.textContent=v.CONTENT;
+        }
+        for(const object of objects){
+          if(object.kind!=='Scene'||!object.values.VISIBLE)continue;
+          object.engine??=scene(object.node,report);
+          object.engine.draw(models,object.values.FILL,mesh);
+        }
+      }
+    }
+    function close(){
+      for(const objects of groups.values())for(const object of objects)object.engine?.close();
+      for(const url of urls.values())URL.revokeObjectURL(url);
+      root.remove();
+    }
+    return {asset,add,update,flush,close,setDispatch(handler){dispatch=handler;}};
+  }
+  return {create};
+})();
+
+const ChargeHost = (() => {
+  const utf=new TextEncoder(), text=new TextDecoder();
+  const join=(...parts)=>{
+    const bytes=new Uint8Array(parts.reduce((total,part)=>total+part.length,0));let offset=0;
+    for(const part of parts){bytes.set(part,offset);offset+=part.length;}
+    return bytes;
+  };
+  const field=value=>{
+    const bytes=utf.encode(value);
+    if(bytes.length>65535)throw Error('MQTT text is too large');
+    return join([bytes.length>>8,bytes.length&255],bytes);
+  };
+  const packet=(command,body)=>{
+    let length=body.length;const remaining=[];
+    do{const digit=length%128;length=Math.floor(length/128);remaining.push(digit+(length?128:0));}while(length);
+    return join([command,...remaining],body);
+  };
+  function create(name,renderer,queue,report,permit){
+    const authorized=new Set(), connections=new Map(), players=new Set(), oscillators=new Set(), pickers=new Set();
+    let context=null,alive=true;
+    const key=(c,k)=>'charge.app.1/'+encodeURIComponent(name)+'/'+c+'/'+k;
+    const recall=(c,k)=>{allowed(c,'STORAGE','Saved data for '+name);return localStorage.getItem(key(c,k))||'';};
+    function allowed(chamber,category,detail){
+      const id=chamber+' '+category+' '+detail;
+      if(authorized.has(id))return;
+      if(!permit(chamber,category,detail))throw Error(category+' permission declined');
+      authorized.add(id);
+    }
+    function detach(c){
+      const state=connections.get(c);
+      if(!state)return;
+      connections.delete(c); clearInterval(state.ping);state.socket.close();
+    }
+    function open(c,address,client){
+      const url=new URL(address), mqtt=client!==undefined;
+      if(url.protocol!=='wss:'||url.username||url.password||url.hash)throw Error('Use a wss:// endpoint');
+      allowed(c,'NETWORK',url.origin);detach(c);
+      const socket=new WebSocket(url,mqtt?'mqtt':[]);
+      const state={socket,mqtt,ready:false,next:0,pending:new Uint8Array(0),ping:null};connections.set(c,state);
+      socket.binaryType='arraybuffer';
+      const active=()=>alive&&connections.get(c)===state;
+      socket.onopen=()=>{
+        if(!active())return;
+        if(mqtt)socket.send(packet(0x10,join(field('MQTT'),[4,2,0,30],field(client))));
+        else {state.ready=true;queue(c,'NET_STATE','OPEN');}
+      };
+      socket.onclose=()=>{if(active()){clearInterval(state.ping);state.ready=false;queue(c,'NET_STATE','CLOSED');}};
+      socket.onerror=()=>{if(active())queue(c,'NET_STATE','ERROR');};
+      socket.onmessage=event=>{
+        if(!active())return;
+        if(!mqtt){
+          if(typeof event.data==='string'&&event.data.length<=65536)queue(c,'NET_INPUT',event.data);
+          return;
+        }
+        try {
+          const incoming=new Uint8Array(event.data);
+          if(state.pending.length+incoming.length>256*1024)throw Error('MQTT packet size limit');
+          const data=join(state.pending,incoming);
+          let offset=0;
+          while(offset+2<=data.length){
+            let length=0,mul=1,index=offset+1;
+            while(index<data.length&&mul<=2097152){
+              const digit=data[index++];length+=(digit&127)*mul;mul*=128;
+              if(!(digit&128))break;
+            }
+            if(data[index-1]&128){if(mul>2097152)throw Error('Malformed MQTT header');break;}
+            const end=index+length;if(end>data.length)break;
+            const opcode=data[offset],type=opcode>>4;
+            if(type===2){
+              if(length!==2||data[index+1]!==0)throw Error('MQTT broker rejected the session');
+              state.ready=true;queue(c,'NET_STATE','OPEN');
+              clearInterval(state.ping);state.ping=setInterval(()=>{if(socket.readyState===1)socket.send(Uint8Array.of(0xc0,0));},15000);
+            }
+            if(type===3){
+              if(length<2||opcode&6)throw Error('Only MQTT QoS 0 is supported');
+              const n=data[index]*256+data[index+1];
+              if(n+2>length)throw Error('Malformed MQTT topic');
+              const payload=text.decode(data.subarray(index+2+n,end));
+              if(payload.length<=65536)queue(c,'NET_INPUT',payload);
+            }
+            offset=end;
+          }
+          state.pending=data.slice(offset);
+        }catch(error){report(error.message);detach(c);queue(c,'NET_STATE','ERROR');}
+      };
+    }
+    function send(c,kind,args){
+      const state=connections.get(c);
+      if(!state?.ready||state.socket.readyState!==1)throw Error('Wait for NET_STATE OPEN');
+      if(kind==='WIRE'){
+        if(state.mqtt)throw Error('Use PUBLISH for MQTT sessions');
+        state.socket.send(args[0]);return;
+      }
+      if(!state.mqtt)throw Error('Open an MQTT session first');
+      if(kind==='SUBSCRIBE'){
+        state.next=state.next%65535+1;
+        state.socket.send(packet(0x82,join([state.next>>8,state.next&255],field(args[0]),[0])));
+      }else state.socket.send(packet(0x30,join(field(args[0]),utf.encode(args[1]))));
+    }
+    function use(c,command,args){
+      if(command==='STASH'){allowed(c,'STORAGE','Saved data for '+name);localStorage.setItem(key(c,args[0]),args[1]);return;}
+      if(command==='SOCKET'||command==='MQTT_OPEN'){open(c,...args);return;}
+      if(command==='WIRE'||command==='PUBLISH'||command==='SUBSCRIBE'){send(c,command,args);return;}
+      if(command==='DISCONNECT'){detach(c);queue(c,'NET_STATE','CLOSED');return;}
+      if(command==='TONE'){
+        context??=new AudioContext();context.resume().catch(error=>report(error.message));
+        if(oscillators.size>=16)throw Error('Audio voice limit');
+        const node=context.createOscillator(),gain=context.createGain(),start=context.currentTime;
+        const length=Math.min(5,Math.max(.02,args[1]/1000));
+        node.frequency.value=Math.min(18000,Math.max(20,args[0]));
+        gain.gain.setValueAtTime(.12,start);gain.gain.exponentialRampToValueAtTime(.001,start+length);
+        node.connect(gain).connect(context.destination);
+        oscillators.add(node);node.onended=()=>{oscillators.delete(node);node.disconnect();gain.disconnect();};
+        node.start(start);node.stop(start+length);return;
+      }
+      if(command==='PLAY'){
+        if(players.size>=8)throw Error('Audio track limit');
+        const player=new Audio(renderer.asset(args[0],'audio'));players.add(player);
+        const finished=()=>players.delete(player);
+        player.onended=finished;player.onerror=()=>{finished();report('Could not decode audio asset');};
+        player.play().catch(error=>{finished();report(error.message);});return;
+      }
+      allowed(c,'FILES','User-selected text files and downloads');
+      if(command==='PICK_FILE'){
+        if(pickers.size>=1)return;
+        const input=document.createElement('input');input.type='file';input.accept='text/plain,.txt,.csv,.json';
+        pickers.add(input);input.hidden=true;document.body.append(input);
+        const clear=()=>{pickers.delete(input);input.remove();};
+        input.addEventListener('cancel',clear,{once:true});
+        input.addEventListener('change',async()=>{
+          clear();const file=input.files[0];if(!file||!alive)return;
+          if(file.size>65536){report('File exceeds 64 KiB');return;}
+          try{const data=await file.text();if(alive)queue(c,'FILE_INPUT',data);}
+          catch(error){if(alive)report(error.message);}
+        },{once:true});input.click();
+      }else if(command==='SAVE_FILE'){
+        const file=args[0];
+        if(!/^[A-Za-z0-9_. -]{1,80}\.txt$/i.test(file))throw Error('Downloads must use a simple .txt filename');
+        const url=URL.createObjectURL(new Blob([args[1]],{type:'text/plain'}));
+        const link=document.createElement('a');link.href=url;link.download=file;link.click();
+        setTimeout(()=>URL.revokeObjectURL(url),10000);
+      }
+    }
+    return {recall,use,close(){
+      alive=false;for(const c of connections.keys())detach(c);
+      for(const audio of players){audio.pause();audio.removeAttribute('src');audio.load();}
+      for(const oscillator of oscillators){try{oscillator.stop();}catch{}}
+      context?.close().catch(()=>{});for(const input of pickers)input.remove();
+    }};
+  }
+  return {create};
+})();
+
+const ChargeVM = (() => {
+  const {O,calculate,intrinsic,fail}=ChargeLanguage;
+  const describe=error=>error.at?error.at.join(':')+' · '+error.message:error.message;
+  function run(pkg,container,{log=()=>{},status=()=>{},permit=()=>false}={}){
+    const {program,files,name}=pkg;
+    const states=new Map(), routes=new Map(), queue=[];
+    let alive=true,frame=0,last=0,steps=0,deadline=0,origin=program.core.at,frames=0,elapsed=0,head=0,tick=0,stored=0,queued=0;
+    const renderer=ChargeRender.create(container,files,dispatch,msg=>log(msg,'warning'));
+    const host=ChargeHost.create(name,renderer,(...args)=>{
+      try{dispatch(...args);}catch(error){abort(error);}
+    },msg=>log(msg,'warning'),permit);
+    function timer(){steps=0;deadline=performance.now()+40;}
+    function spend(){
+      if(++steps>24000||(steps%128===0&&performance.now()>deadline))fail(origin,'Execution budget exceeded');
+    }
+    const weight=value=>typeof value==='string'?value.length:Array.isArray(value)?value.reduce((n,v)=>n+weight(v)+8,0):0;
+    function remember(old,value){stored+=weight(value)-weight(old);if(stored>4*1024*1024)fail(origin,'Runtime memory limit exceeded');}
+    function typed(value){
+      if(typeof value==='number'&&!Number.isFinite(value))fail(origin,'Non-finite number');
+      if(typeof value==='string'&&value.length>65536)fail(origin,'Text length limit exceeded');
+      if(Array.isArray(value)&&(value.length>256||weight(value)>65536))fail(origin,'Rack size limit exceeded');
+      return value;
+    }
+    function dispatch(chamber,event,value){
+      if(!alive)return;
+      const state=states.get(chamber);
+      if(!state?.hooks.has(event))return;
+      if(queue.length-head>=512){
+        fail(origin,'Signal queue limit exceeded');
+      }
+      queued+=weight(value);if(queued>1024*1024)fail(origin,'Signal data limit exceeded');
+      queue.push([state,event,value]);
+    }
+    function invokes(state,key,args,depth){
+      if(!state)fail(origin,'Target chamber has not been awakened');
+      if(depth>64)fail(origin,'SPARK call depth exceeded');
+      const [, ,params,,code]=state.ops.get(key);
+      const values=new Map(params.map(([p],i)=>[p,args[i]]));
+      const at=origin;
+      try{return block(code,state,values,depth)?.value;}
+      finally{origin=at;}
+    }
+    function expr(code,state,params,depth){
+      spend();
+      const [op,x,y,z]=code, read=v=>expr(v,state,params,depth);
+      switch(op){
+        case O.VALUE:return y;
+        case O.READ: {
+          if(params.has(x))return params.get(x);
+          const [part,property]=x.split('.');
+          return property?state.objects.get(part).values[property]:state.cells.get(part);
+        }
+        case O.MATH: {
+          const a=read(y);
+          if((x==='&:'&&!a)||(x==='|:'&&a))return a;
+          return typed(calculate(x,a,read(z)));
+        }
+        case O.CALL:return invokes(state,x,y.map(read),depth+1);
+        case O.BUILTIN: {
+          const values=y.map(read);
+          return typed(x==='RECALL'?host.recall(state.name,values[0]):intrinsic[x][2](...values));
+        }
+      }
+    }
+    function awaken(name){
+      const chamber=program.chambers.find(c=>c.name===name), state={name,cells:new Map(),objects:new Map(),
+        ops:new Map(chamber.ops.map(x=>[x[1],x])),hooks:new Map(chamber.hooks.map(x=>[x[1],x]))};
+      states.set(name,state);
+      const empty=new Map();
+      for(const [at,key,,,initializer] of chamber.cells){origin=at;const value=expr(initializer,null,empty,0);remember(undefined,value);state.cells.set(key,value);}
+      for(const [at,key,kind] of chamber.objects){origin=at;spend();state.objects.set(key,renderer.add(name,key,kind));}
+      for(const [,key,style] of chamber.coats) for(const [at,property,code] of style){
+        origin=at;
+        const value=expr(code,null,empty,0);
+        const object=state.objects.get(key), final=property==='CONTENT'?String(value):value;
+        remember(object.values[property],final);renderer.update(object,property,final);
+      }
+    }
+    function block(lines,state,params,depth){
+      const read=code=>expr(code,state,params,depth);
+      for(const [at,op,x,y,z] of lines){
+        origin=at;spend();
+        switch(op){
+          case O.SET: {
+            const [key,property]=x.split('.'), object=state.objects.get(key);
+            const previous=property?object.values[property]:state.cells.get(key), arg=read(z);
+            const value=typed(y==='<~'?arg:y==='<+'?previous+arg:previous-arg);
+            const final=property==='CONTENT'?String(value):value;
+            remember(previous,final);
+            if(property)renderer.update(object,property,final);
+            else state.cells.set(key,final);
+            break;
+          }
+          case O.SEND:{
+            const value=read(y);
+            for(const [target,event] of routes.get(state.name+'.'+x)||[])dispatch(target,event,value);
+            break;
+          }
+          case O.DO: {
+            const [first,second]=x.split('.');
+            invokes(second?states.get(first):state,second||first,y.map(read),depth+1);break;
+          }
+          case O.TEST:{const result=block(read(x)?y:z,state,params,depth);if(result)return result;break;}
+          case O.LOOP:{
+            const count=Math.trunc(read(x));
+            if(count<0||count>10000)fail(origin,'CYCLE must be between 0 and 10000');
+            for(let i=0;i<count;i++){spend();const result=block(y,state,params,depth);if(result)return result;}
+            break;
+          }
+          case O.RETURN:return {value:read(x)};
+          case O.LOG:log(String(read(x)).slice(0,1024),'program');break;
+          case O.START:awaken(x);break;
+          case O.HOST:host.use(state.name,x,y.map(read));break;
+        }
+      }
+    }
+    function drain(){
+      for(;head<queue.length;head++){
+        spend();const [state,name,value]=queue[head], [,,params,code]=state.hooks.get(name);
+        queued-=weight(value);queue[head]=null;
+        block(code,state,new Map(params.map(key=>[key,value])),0);
+      }
+      queue.length=0;head=0;queued=0;
+    }
+    function stop(){
+      if(!alive)return;
+      alive=false;cancelAnimationFrame(frame);globalThis.removeEventListener('keydown',key);
+      host.close();renderer.close();queue.length=0;head=0;queued=0;
+    }
+    function abort(error){
+      if(!error.at)error.at=origin;
+      log(describe(error),'error',error.at);stop();status('Runtime stopped');
+    }
+    function emit(chamber,name,value){
+      if(!alive)return;
+      try{
+        timer();dispatch(chamber,name,value);drain();renderer.flush();
+      }catch(error){abort(error);}
+    }
+    function key(event){
+      if(event.repeat||event.ctrlKey||event.altKey||event.metaKey||
+        ['INPUT','TEXTAREA','SELECT'].includes(event.target?.tagName)||
+        (event.target?.tagName==='BUTTON'&&[' ','Enter'].includes(event.key)))return;
+      try{
+        timer();
+        for(const chamber of states.keys())dispatch(chamber,'KEY',event.key);
+        drain();renderer.flush();
+      }catch(error){abort(error);}
+    }
+    function next(now){
+      if(!alive)return;
+      try{
+        timer();
+        const delta=last?now-last:0;last=now;frames++;elapsed+=delta;tick+=delta;
+        if(tick>=1000/30){
+          for(const chamber of states.keys())dispatch(chamber,'TICK',Math.min(tick,100));
+          tick=0;
+        }
+        drain();renderer.flush();
+        if(elapsed>=750){status(Math.round(frames*1000/elapsed)+' fps · '+states.size+' chambers');frames=0;elapsed=0;}
+        frame=requestAnimationFrame(next);
+      }catch(error){abort(error);}
+    }
+    // User gestures run through the VM synchronously so permitted browser APIs keep activation.
+    const sink=(...args)=>emit(...args);
+    renderer.setDispatch(sink);
+    for(const [,from,to] of program.core.links){
+      if(!routes.has(from))routes.set(from,[]);
+      routes.get(from).push(to.split('.'));
+    }
+    try{
+      timer();block(program.core.code,null,new Map(),0);drain();renderer.flush();
+      status('Running · '+states.size+' chambers');
+      globalThis.addEventListener('keydown',key);frame=requestAnimationFrame(next);
+    }catch(error){abort(error);}
+    return {stop,get running(){return alive;}};
+  }
+  return {run,describe};
+})();
+
+const ChargeUI=(()=>{
+  const $=id=>document.getElementById(id);
+  const element=(tag,text,className)=>{
+    const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(className)e.className=className;return e;
+  };
+  function logger(output,onLocate){
+    return (message,level='info',at)=>{
+      const line=element('p',message,level);
+      if(at&&onLocate){
+        line.classList.add('located');line.tabIndex=0;line.title='Go to source';
+        line.onclick=()=>onLocate(at);line.onkeydown=e=>{if(e.key==='Enter')onLocate(at);};
+      }
+      output.append(line);
+      if(output.childElementCount>180)output.firstElementChild.remove();
+      output.scrollTop=output.scrollHeight;
+    };
+  }
+  const permit=(chamber,kind,detail)=>confirm(chamber+' requests '+kind+' access.\n'+detail+'\nAllow for this run?');
+  function download(name,bytes,type='application/octet-stream'){
+    const link=element('a');link.download=name;
+    link.href=URL.createObjectURL(new Blob([bytes],{type}));document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+  }
+  const safeName=name=>name.replace(/[^A-Za-z0-9_-]/g,'_')||'Project';
+  function pick(input,callback){
+    input.addEventListener('change',async()=>{
+      const items=[...input.files];input.value='';
+      if(items.length)await callback(items);
+    });
+  }
+  async function bytes(file){
+    ChargePackage.need(file.size<=ChargePackage.limit,'File exceeds 32 MiB');
+    return new Uint8Array(await file.arrayBuffer());
+  }
+  let database;
+  function storage(){
+    if(!database)database=new Promise((resolve,reject)=>{
+      const request=indexedDB.open('charge-genesis',1);
+      request.onupgradeneeded=()=>request.result.createObjectStore('records');
+      request.onerror=()=>reject(request.error);request.onsuccess=()=>resolve(request.result);
+    });
+    return database;
+  }
+  async function record(key,value){
+    const db=await storage(), writing=arguments.length>1;
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('records',writing?'readwrite':'readonly'),store=tx.objectStore('records');
+      const op=writing?store.put(value,key):store.get(key);
+      tx.oncomplete=()=>resolve(op.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+    });
+  }
+  return {$,element,logger,permit,download,safeName,pick,bytes,record};
+})();
+
+const CHARGE_EXAMPLES={"HelloWorld":{"Main.ch":"CHAMBER Welcome ::\n    CANVAS Landing ::\n        FORGE Box :: Card\n        COAT Card ::\n            X @ 12\n            Y @ 14\n            WIDTH @ 272\n            HEIGHT @ 208\n            FILL @ SLATE\n        SEAL\n        FORGE Label :: Title\n        COAT Title ::\n            CONTENT @ \"Hello, Charge!\"\n            INK @ CYAN\n            SCALE @ 26\n            X @ 28\n            Y @ 36\n            WIDTH @ 240\n        SEAL\n        FORGE Label :: Caption\n        COAT Caption ::\n            CONTENT @ \"Link. Compile. Execute.\"\n            X @ 28\n            Y @ 82\n            WIDTH @ 240\n        SEAL\n        FORGE Button :: Hello\n        COAT Hello ::\n            CONTENT @ \"Send a signal\"\n            X @ 28\n            Y @ 148\n            WIDTH @ 178\n        SEAL\n    SEAL\n\n    CATCH Hello.TAP [] ::\n        SHIFT Caption.CONTENT \u003c~ \"Signal received!\"\n        NOTE @ \"Hello from the Charge Virtual Machine.\"\n    SEAL\nSEAL\n\nCORE Application ::\n    AWAKEN Welcome\n    NOTE @ \"HelloWorld is running.\"\nSEAL\n"},"Counter":{"Application.ch":"CORE Application ::\n    LINK Counter.ScoreSignal >> Display.ScoreInput\n    LINK Display.Pressed >> Counter.PlusInput\n\n    AWAKEN Counter\n    AWAKEN Display\n\n    IGNITE Counter.Increase @ 10\nSEAL\n","Counter.ch":"CHAMBER Counter ::\n    CELL Points :: NUMBER @ 0\n    GATE ScoreSignal :: OUT NUMBER\n    GATE PlusInput :: IN NUMBER\n\n    SPARK Increase [Amount :: NUMBER] ::\n        SHIFT Points \u003c+ Amount\n        PULSE ScoreSignal @ Points\n    SEAL\n\n    CATCH PlusInput [Amount] ::\n        IGNITE Increase @ Amount\n    SEAL\nSEAL\n","Display.ch":"CHAMBER Display ::\n    GATE ScoreInput :: IN NUMBER\n    GATE Pressed :: OUT NUMBER\n\n    CANVAS Screen ::\n        FORGE Label :: Heading\n        COAT Heading ::\n            CONTENT @ \"Signal counter\"\n            X @ 20\n            Y @ 20\n            WIDTH @ 230\n            SCALE @ 23\n        SEAL\n        FORGE Label :: ScoreText\n        COAT ScoreText ::\n            INK @ WHITE\n            SCALE @ 24\n            X @ 20\n            Y @ 76\n        SEAL\n        FORGE Button :: Add\n        COAT Add ::\n            CONTENT @ \"+1 Pulse\"\n            X @ 20\n            Y @ 141\n            WIDTH @ 180\n        SEAL\n    SEAL\n\n    CATCH ScoreInput [Value] ::\n        SHIFT ScoreText.CONTENT \u003c~ Value\n        NOTE @ \"Score: \" ++ WORDS [Value]\n    SEAL\n\n    CATCH Add.TAP [] ::\n        PULSE Pressed @ 1\n    SEAL\nSEAL\n"},"DemoGame":{"Application.ch":"CORE Application ::\n    LINK Controls.Move >> Arena.MoveInput\n    LINK Controls.Restart >> Arena.ResetInput\n    LINK Arena.ScoreOutput >> Controls.ScoreIn\n    LINK Arena.Ended >> Controls.EndedIn\n    AWAKEN Arena\n    AWAKEN Controls\n    NOTE @ \"Tap Start. Use the on-screen arrows or arrow keys to dodge.\"\nSEAL\n","Arena.ch":"CHAMBER Arena ::\n    GATE MoveInput :: IN NUMBER\n    GATE ResetInput :: IN FLAG\n    GATE ScoreOutput :: OUT NUMBER\n    GATE Ended :: OUT FLAG\n    CELL ShipX :: NUMBER @ 130\n    CELL MeteorX :: NUMBER @ 132\n    CELL MeteorY :: NUMBER @ 28\n    CELL Score :: NUMBER @ 0\n    CELL Live :: FLAG @ OFF\n\n    CANVAS Playfield ::\n        FORGE Box :: Board\n        COAT Board ::\n            X @ 10\n            Y @ 52\n            WIDTH @ 270\n            HEIGHT @ 183\n            FILL @ SLATE\n        SEAL\n        FORGE Box :: Ship\n        COAT Ship ::\n            FILL @ CYAN\n            X @ 130\n            Y @ 203\n            WIDTH @ 24\n            HEIGHT @ 20\n            TURN @ 45\n        SEAL\n        FORGE Orb :: Meteor\n        COAT Meteor ::\n            FILL @ PINK\n            Y @ 52\n            WIDTH @ 26\n            HEIGHT @ 26\n            VISIBLE @ OFF\n        SEAL\n    SEAL\n\n    SPARK Reset [] ::\n        SHIFT Score \u003c~ 0\n        SHIFT ShipX \u003c~ 130\n        SHIFT Ship.X \u003c~ ShipX\n        SHIFT MeteorY \u003c~ 54\n        SHIFT MeteorX \u003c~ RANDOM [22, 245]\n        SHIFT Meteor.X \u003c~ MeteorX\n        SHIFT Meteor.Y \u003c~ MeteorY\n        SHIFT Meteor.VISIBLE \u003c~ ON\n        SHIFT Live \u003c~ ON\n        PULSE ScoreOutput @ Score\n        PULSE Ended @ OFF\n    SEAL\n\n    CATCH MoveInput [Direction] ::\n        CHECK Live ::\n            SHIFT ShipX \u003c~ CLAMP [ShipX +- Direction **: 34, 22, 245]\n            SHIFT Ship.X \u003c~ ShipX\n        SEAL\n    SEAL\n\n    CATCH ResetInput [] ::\n        IGNITE Reset\n    SEAL\n\n    CATCH TICK [Millis] ::\n        CHECK Live ::\n            SHIFT MeteorY \u003c+ Millis **: [0.072 +- CLAMP [Score **: 0.008, 0, 0.17]]\n            SHIFT Meteor.Y \u003c~ MeteorY\n            CHECK NEAR [MeteorX, MeteorY, ShipX, 203, 22] ::\n                SHIFT Live \u003c~ OFF\n                PULSE Ended @ ON\n            OTHERWISE ::\n                CHECK MeteorY >? 209 ::\n                    SHIFT Score \u003c+ 1\n                    SHIFT MeteorX \u003c~ RANDOM [22, 245]\n                    SHIFT MeteorY \u003c~ 54\n                    SHIFT Meteor.X \u003c~ MeteorX\n                    SHIFT Meteor.Y \u003c~ MeteorY\n                    PULSE ScoreOutput @ Score\n                SEAL\n            SEAL\n        SEAL\n    SEAL\nSEAL\n","Controls.ch":"CHAMBER Controls ::\n    GATE Move :: OUT NUMBER\n    GATE Restart :: OUT FLAG\n    GATE ScoreIn :: IN NUMBER\n    GATE EndedIn :: IN FLAG\n\n    CANVAS Hud ::\n        FORGE Label :: Title\n        COAT Title ::\n            X @ 10\n            Y @ 3\n            WIDTH @ 157\n            CONTENT @ \"Pulse Dodger\"\n            INK @ CYAN\n        SEAL\n        FORGE Label :: Points\n        COAT Points ::\n            X @ 169\n            Y @ 3\n            WIDTH @ 111\n            CONTENT @ \"Score 0\"\n            INK @ LIME\n        SEAL\n        FORGE Button :: LeftPad\n        COAT LeftPad ::\n            CONTENT @ \"◀\"\n            X @ 10\n            Y @ 246\n            WIDTH @ 77\n            HEIGHT @ 44\n        SEAL\n        FORGE Button :: RightPad\n        COAT RightPad ::\n            CONTENT @ \"▶\"\n            X @ 94\n            Y @ 246\n            WIDTH @ 77\n            HEIGHT @ 44\n        SEAL\n        FORGE Button :: RetryPad\n        COAT RetryPad ::\n            CONTENT @ \"Start\"\n            X @ 178\n            Y @ 246\n            WIDTH @ 102\n            HEIGHT @ 44\n        SEAL\n    SEAL\n\n    CATCH LeftPad.TAP [] ::\n        PULSE Move @ -1\n    SEAL\n\n    CATCH RightPad.TAP [] ::\n        PULSE Move @ 1\n    SEAL\n\n    CATCH RetryPad.TAP [] ::\n        PULSE Restart @ ON\n    SEAL\n\n    CATCH KEY [Pressed] ::\n        CHECK Pressed =? \"ArrowLeft\" ::\n            PULSE Move @ -1\n        SEAL\n        CHECK Pressed =? \"ArrowRight\" ::\n            PULSE Move @ 1\n        SEAL\n        CHECK Pressed =? \" \" ::\n            PULSE Restart @ ON\n        SEAL\n    SEAL\n\n    CATCH ScoreIn [Total] ::\n        SHIFT Points.CONTENT \u003c~ \"Score \" ++ WORDS [Total]\n    SEAL\n\n    CATCH EndedIn [Lost] ::\n        CHECK Lost ::\n            SHIFT RetryPad.CONTENT \u003c~ \"Try again\"\n            NOTE @ \"Collision. Tap Try again.\"\n        OTHERWISE ::\n            SHIFT RetryPad.CONTENT \u003c~ \"Restart\"\n        SEAL\n    SEAL\nSEAL\n"}};
+const CHARGE_DOC="\u003c!doctype html>\n\u003chtml lang=\"en\">\u003chead>\u003cmeta charset=\"utf-8\">\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\u003ctitle>Charge Language Reference\u003c/title>\u003cstyle>:root{color-scheme:dark;--base:#0b101d;--panel:#11192a;--raised:#162136;--line:#2b3851;--text:#edf3ff;--muted:#a7b7d3;--cyan:#65ebf2;--lime:#c6fa68;--pink:#ffa6ba;--mono:ui-monospace,Consolas,\"Liberation Mono\",monospace;font-family:Inter,system-ui,sans-serif}\n*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--text)}[hidden]{display:none!important}\nbutton,input,select{font:inherit}button,a,input,select,textarea{touch-action:manipulation}button,.button,select{background:var(--raised);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:9px 12px;min-height:40px;cursor:pointer;font-size:13px;white-space:nowrap}button:hover,.button:hover{border-color:var(--cyan)}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}.primary{background:var(--cyan);border-color:var(--cyan);color:#0a252e;font-weight:800}.lime{background:var(--lime);border-color:var(--lime);color:#152407;font-weight:800}small,.muted{color:var(--muted)}a{color:var(--cyan);text-decoration:none}.button{display:inline-flex;align-items:center}.active,[aria-selected=true]{border-color:var(--cyan);color:var(--cyan)}input,select{max-width:100%}input:not([type=file]){border:1px solid var(--line);border-radius:8px;background:var(--base);color:var(--text);padding:10px}\nheader{position:relative;border-bottom:1px solid var(--line);background:#101827;min-height:76px;display:flex;gap:20px;align-items:center;padding:12px clamp(12px,3vw,42px);justify-content:space-between;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:12px}.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--cyan);color:#08202a;font-size:28px;font-weight:800}.brand h1{font-size:20px;margin:0;letter-spacing:-.04em}.brand p{margin:3px 0 0;font:11px var(--mono);letter-spacing:.035em;color:var(--muted)}.tag{border:1px solid var(--line);border-radius:99px;color:var(--cyan);padding:7px 10px;font:11px var(--mono)}.toolbar{padding:10px clamp(12px,3vw,42px);background:#0e1625;border-bottom:1px solid var(--line)}.row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}.spread{justify-content:space-between}.title{font-size:13px;font-weight:700;letter-spacing:.045em;margin:0;color:var(--text);display:flex;align-items:center;min-height:28px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;min-width:0;overflow:hidden}.panelbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:9px 12px}.panelbody{padding:12px}.workspace{display:grid;grid-template-columns:minmax(185px,225px) minmax(280px,1.45fr) minmax(290px,1fr);gap:12px;padding:12px clamp(12px,3vw,42px)}.explorer,.workpanel,.output{min-height:0}.stack{display:grid;gap:12px;align-content:start}.files,.recent{display:flex;flex-direction:column;gap:4px;max-height:340px;overflow:auto}.file{display:block;text-align:left;overflow:hidden;text-overflow:ellipsis;min-height:36px}.file.folder{color:var(--lime)}.file.asset{color:var(--muted)}.compact button{min-height:34px;padding:6px 9px;font-size:12px}.tabs{display:flex;gap:4px;overflow:auto;padding:6px 8px;border-bottom:1px solid var(--line);min-height:46px}.tabs button{min-height:30px;padding:5px 9px;font:12px var(--mono)}.tab{display:flex;gap:2px}.tab .close-tab{width:25px;padding:4px;color:var(--muted)}.editwrap{display:flex;position:relative;height:clamp(320px,55vh,710px);background:#0b1323;overflow:hidden}.lineclip{width:48px;overflow:hidden;border-right:1px solid #24334b;flex:none;background:#0e182a}.lines{margin:0;text-align:right;padding:12px 8px;color:#8192af;font:14px/22px var(--mono);user-select:none}.editpane{position:relative;flex:1;min-width:0}.editor,.highlight{position:absolute;inset:0;margin:0;padding:12px;font:14px/22px var(--mono);letter-spacing:0;tab-size:4;border:0;white-space:pre;overflow:auto;box-sizing:border-box;scrollbar-width:thin}.highlight{pointer-events:none;color:#edf3ff;scrollbar-color:transparent transparent}.editor{background:transparent;resize:none;color:transparent;caret-color:white;width:100%;height:100%;border-radius:0;outline-offset:-2px}.editor::selection{background:#42619290;color:transparent}.kw{color:var(--cyan)}.str{color:var(--lime)}.num{color:#ffd08a}.op{color:#c5aeff}.comment{color:#8094b4}.symbols{border-top:1px solid var(--line);padding:8px;background:#121e32}.symbols button{font:13px var(--mono);min-width:42px}.findbar{padding:9px;border-bottom:1px solid var(--line)}.findbar input{width:140px;font-size:13px}.suggestions{position:absolute;left:52px;bottom:8px;max-width:calc(100% - 64px);z-index:4;padding:6px;border-radius:8px;background:#17253b;border:1px solid var(--line)}.suggestions button{font:12px var(--mono)}\n.stage{position:relative;min-height:310px;overflow:auto;background:radial-gradient(ellipse at 80% 0%,#17314a,#0b1321 65%);isolation:isolate}.stage:fullscreen{width:100%;height:100%;background:#0b1321}.stage-large{min-height:min(62vh,690px)}.stage-message{color:var(--muted);font-size:13px;position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;pointer-events:none}.cvm-surface{position:relative;min-width:100%;min-height:inherit}.cvm-object{position:absolute;margin:0;min-height:0;min-width:0;display:grid;align-content:center;line-height:1.1;padding:0 8px;overflow:hidden;overflow-wrap:anywhere;white-space:pre-wrap}.cvm-label{pointer-events:none;padding-left:0}.cvm-orb{border-radius:50%;padding:0}.cvm-box,.cvm-sprite{padding:0}.cvm-sprite{object-fit:contain}.cvm-scene{padding:0;display:block}\n.log{margin:0;min-height:90px;max-height:220px;overflow:auto;padding:10px 12px;font:12px/1.65 var(--mono);word-break:break-word}.log p{margin:0 0 4px;white-space:pre-wrap}.log .error{color:var(--pink)}.log .warning{color:#ffd08a}.log .program{color:var(--lime)}.log .located{cursor:pointer}.status{color:var(--muted);font:11px var(--mono);overflow-wrap:anywhere}.footer{padding:12px clamp(12px,3vw,42px);color:var(--muted);font:11px var(--mono)}\n.graphscroll{height:clamp(340px,55vh,710px);overflow:auto;background-color:#0b1323;background-image:radial-gradient(#35496a 1px,transparent 1px);background-size:20px 20px}.graphregion{position:relative}.graph{position:absolute;transform-origin:0 0}.graphlines{position:absolute;pointer-events:none}.node{position:absolute;width:182px;border:1px solid #456286;background:#142238;box-shadow:0 6px 18px #0409139a;border-radius:10px;overflow:hidden}.nodehead{cursor:grab;touch-action:none;background:#1b304c;font:700 13px var(--mono);padding:11px;color:var(--cyan);user-select:none;overflow:hidden;text-overflow:ellipsis}.nodeports{padding:5px;display:grid;gap:4px}.nodeports button{width:100%;min-height:34px;padding:5px;font:11px var(--mono);white-space:normal;text-align:left}.nodeports .out{color:var(--lime);text-align:right}.nodeports .selected{outline:2px solid var(--lime)}.linklist{padding:8px 12px;display:grid;gap:4px;max-height:160px;overflow:auto}.linkrow{display:flex;align-items:center;justify-content:space-between;gap:8px;font:11px var(--mono);overflow-wrap:anywhere}.linkrow button{min-height:30px;padding:4px 8px}\n.browsergrid{display:grid;grid-template-columns:minmax(240px,310px) minmax(0,1fr);gap:12px;padding:12px clamp(12px,3vw,42px)}.drop{border:1px dashed #6383a8;border-radius:10px;text-align:center;padding:18px 10px;color:var(--muted);font-size:13px}.dragging .drop,.drop.dragging{border-color:var(--lime);background:#2d4023}.info{overflow-wrap:anywhere;font-size:13px}.info dl{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;margin:0}.info dd{margin:0;color:var(--muted)}dialog{color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;width:min(95vw,680px)}dialog::backdrop{background:#050914c9}dialog iframe{border:0;width:100%;height:68vh}.doc{max-width:910px;margin:auto;padding:22px clamp(14px,4vw,42px) 54px;line-height:1.6}.doc h2{margin-top:30px;color:var(--cyan)}.doc pre{white-space:pre;overflow:auto;padding:13px;background:#0a1322;border:1px solid var(--line);border-radius:8px}.doc code{font-family:var(--mono);color:#d2efff}.doc table{border-collapse:collapse;width:100%;font-size:14px}.doc td,.doc th{border:1px solid var(--line);padding:8px;text-align:left}\n@media(max-width:1130px){.workspace{grid-template-columns:180px minmax(0,1fr)}.output{grid-column:1/-1;grid-template-columns:1fr 1fr}}\n@media(max-width:660px){header{gap:8px;padding-top:8px;padding-bottom:8px}.tag{font-size:10px}.workspace,.browsergrid{display:flex;flex-direction:column}.output{grid-template-columns:1fr}.files{max-height:140px}.editwrap{height:390px}.editwrap .editor,.editwrap .highlight,.lines{font-size:16px}.lineclip{width:39px}.lineclip .lines{padding-right:5px}.browsergrid .output{order:-1}.toolbar button{padding:7px 9px}}\n.stage:fullscreen::after{content:\"Press Back or double-tap to exit fullscreen\";position:fixed;bottom:8px;right:10px;color:var(--muted);font:11px var(--mono);pointer-events:none}\n\u003c/style>\u003c/head>\u003cbody>\u003cheader>\u003cdiv class=\"brand\">\u003cspan class=\"mark\" aria-hidden=\"true\">ϟ\u003c/span>\u003cdiv>\u003ch1>Charge Language Reference\u003c/h1>\u003cp>Link. Compile. Execute.\u003c/p>\u003c/div>\u003c/div>\u003cspan class=\"tag\">1.0 · GENESIS EDITION\u003c/span>\u003c/header>\n\u003cmain class=\"doc\">\n  \u003cp>Charge is a compiled language for graphical applications and games. A project contains isolated chambers. A typed signal can cross chamber boundaries through a verified \u003ccode>LINK\u003c/code>.\u003c/p>\n  \u003cnav class=\"row\">\u003ca class=\"button\" href=\"#start\">Android setup\u003c/a>\u003ca class=\"button\" href=\"#packages\">Packages\u003c/a>\u003ca class=\"button\" href=\"#syntax\">Grammar\u003c/a>\u003ca class=\"button\" href=\"#values\">Types and operators\u003c/a>\u003ca class=\"button\" href=\"#links\">Connections\u003c/a>\u003ca class=\"button\" href=\"#graphics\">Graphics\u003c/a>\u003ca class=\"button\" href=\"#services\">Services\u003c/a>\u003ca class=\"button\" href=\"#runtime\">Bytecode\u003c/a>\u003c/nav>\n\n  \u003ch2 id=\"start\">Start on Android\u003c/h2>\n  \u003col>\n    \u003cli>Download \u003ccode>Charge-Studio.html\u003c/code> and \u003ccode>Charge-Browser.html\u003c/code>. From Downloads or a file manager, open each HTML document with Chrome. The apps work as standalone pages and need no installation or server for offline projects.\u003c/li>\n    \u003cli>In Studio, choose \u003cstrong>Counter\u003c/strong> under Examples or import \u003ccode>Counter.charge\u003c/code> using \u003cstrong>Open Project\u003c/strong>. Select \u003cstrong>Compile &amp; Run\u003c/strong>. The counter starts at 10. Tap \u003cstrong>+1 Pulse\u003c/strong> to send a signal through CLS.\u003c/li>\n    \u003cli>Select \u003cstrong>Export VCharge\u003c/strong>. In Charge Browser, choose \u003cstrong>Open VCharge\u003c/strong> and select the downloaded \u003ccode>Counter.vcharge\u003c/code>. Studio is optional for anyone opening a compiled package.\u003c/li>\n    \u003cli>Open \u003cstrong>DemoGame\u003c/strong>, tap \u003cstrong>Start\u003c/strong> and use the on-screen arrows to dodge meteors. On a keyboard use the arrow keys and Space. The score rises every time a meteor passes.\u003c/li>\n  \u003c/ol>\n  \u003cp>Use \u003cstrong>Save Project\u003c/strong> to save the current draft on the device, or \u003cstrong>Export Charge\u003c/strong> to keep a portable source copy. Studio keeps one draft per browser origin. If the file manager opens HTML in a document preview with scripts disabled, choose Chrome in its Open with menu. Chrome storage and fullscreen depend on the browsing context. Hosted copies of these same HTML pages can also be opened in Chrome.\u003c/p>\n  \u003cp>The source editor uses one statement per line. Touch symbols insert at the caret. Suggestions appear as you type; use Tab to accept the first suggestion or tap a suggestion. Ctrl+Space opens suggestions and Ctrl+Z / Ctrl+Shift+Z undo or redo. Console entries with source locations jump to the corresponding line.\u003c/p>\n\n  \u003ch2 id=\"packages\">Project packages\u003c/h2>\n  \u003ctable>\u003cthead>\u003ctr>\u003cth>Format\u003c/th>\u003cth>ZIP entries\u003c/th>\u003c/tr>\u003c/thead>\u003ctbody>\n  \u003ctr>\u003ctd>\u003ccode>.charge\u003c/code>\u003c/td>\u003ctd>\u003ccode>project.json\u003c/code> with \u003ccode>format\u003c/code> set to \u003ccode>Charge Source\u003c/code>, \u003ccode>version\u003c/code> set to 1, \u003ccode>name\u003c/code>, and optional \u003ccode>folders\u003c/code> and \u003ccode>layout\u003c/code> for node positions. At least one UTF-8 \u003ccode>.ch\u003c/code> file outside \u003ccode>assets/\u003c/code>. Place assets in \u003ccode>assets/\u003c/code>. Source may be organized across files and folders.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>\u003ccode>.vcharge\u003c/code>\u003c/td>\u003ctd>\u003ccode>project.json\u003c/code> with format \u003ccode>Valid Charge\u003c/code> and an integrity table, \u003ccode>program.cbc\u003c/code> with CVM1 instructions and source maps, and packaged \u003ccode>assets/\u003c/code>. The integrity table contains SHA-256 digests of executable entries.\u003c/td>\u003c/tr>\n  \u003c/tbody>\u003c/table>\n  \u003cp>The packager writes standard stored ZIPs. The reader accepts stored or DEFLATE ZIP entries, verifies CRCs and checks expanded size. Keep paths relative, with letters, digits, spaces, periods, underscores, hyphens and forward slashes. Studio reserves \u003ccode>project.json\u003c/code>. Packages support up to 512 entries and 32 MiB. The source compiler accepts up to 256 source files and 1 Mi characters. The compiled instruction stream is limited to 4 MiB. Integrity detects damaged content. It does not establish who authored a package.\u003c/p>\n\n  \u003ch2 id=\"syntax\">Grammar\u003c/h2>\n  \u003cp>Charge is case-sensitive. Identifiers start with an ASCII letter or underscore and can contain up to 64 letters, digits and underscores. Reserved words and the names \u003ccode>constructor\u003c/code>, \u003ccode>prototype\u003c/code> and \u003ccode>__proto__\u003c/code> cannot be identifiers. Indentation is visual. A line ends the statement. \u003ccode>--\u003c/code> starts a comment outside text. Text uses double quotes and supports \u003ccode>\\n\u003c/code>, \u003ccode>\\r\u003c/code>, \u003ccode>\\t\u003c/code>, escaped quotes and escaped backslashes. \u003ccode>SEAL\u003c/code> closes a block.\u003c/p>\n  \u003cpre>\u003ccode>project      → zero or more CHAMBER blocks and exactly one CORE block\nchamber      → CHAMBER name :: ⏎ declaration* SEAL\ncore         → CORE name :: ⏎ (link | awaken | statement)* SEAL\nlink         → LINK chamber.gate &gt;&gt; chamber.gate\nawaken       → AWAKEN chamber\ndeclaration  → CELL name :: type @ expression\n             | CRYSTAL name :: type @ expression\n             | GATE name :: (IN | OUT) type\n             | PERMIT (AUDIO | STORAGE | FILES | NETWORK)\n             | DEPEND chamber\n             | SPARK name [parameter, …] optional(GIVES type) :: ⏎ statement* SEAL\n             | CATCH event [optional(name)] :: ⏎ statement* SEAL\n             | CANVAS name :: ⏎ (forge | coat)* SEAL\nparameter    → name :: type\nforge        → FORGE kind :: name\ncoat         → COAT object :: ⏎ (property @ expression)* SEAL\nstatement    → SHIFT target (&lt;~ | &lt;+ | &lt;-) expression\n             | PULSE gate @ expression\n             | IGNITE target optional(@ expression, …)\n             | CHECK expression :: ⏎ statement* optional(OTHERWISE :: ⏎ statement*) SEAL\n             | CYCLE expression :: ⏎ statement* SEAL\n             | YIELD expression\n             | NOTE @ expression\n             | service [expression, …]\nexpression   → literal | local name | object.property | [expression]\n             | CALL spark [expression, …]\n             | intrinsic [expression, …]\n             | expression operator expression\u003c/code>\u003c/pre>\n  \u003cp>The notation \u003ccode>optional(…)\u003c/code>, \u003ccode>*\u003c/code> and \u003ccode>⏎\u003c/code> describes the grammar. Write empty argument lists as \u003ccode>[]\u003c/code>. Initializers and COAT expressions can use literals, operators and pure intrinsics without local references. A CHAMBER can declare multiple CANVAS sections. Their objects share the same chamber surface and namespace. A CANVAS name is a section label. \u003ccode>CORE\u003c/code> is the entry point. Its top-level \u003ccode>IGNITE Chamber.Spark\u003c/code> is explicit startup wiring and requires an earlier \u003ccode>AWAKEN Chamber\u003c/code>. Inside a CHAMBER, \u003ccode>IGNITE\u003c/code> and \u003ccode>CALL\u003c/code> can reach local operations only. A \u003ccode>SPARK … GIVES\u003c/code> must \u003ccode>YIELD\u003c/code> in all branches. Signal handlers can receive a single typed argument or omit it.\u003c/p>\n\n  \u003ch2 id=\"values\">Types and operators\u003c/h2>\n  \u003ctable>\u003ctbody>\n  \u003ctr>\u003cth>Type\u003c/th>\u003cth>Values and conversions\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>NUMBER\u003c/td>\u003ctd>Finite decimal numbers, including negative and fractional literals. \u003ccode>DIGITS [\"12.5\"]\u003c/code> reads a number. A non-finite calculation is a runtime error.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>TEXT\u003c/td>\u003ctd>Unicode text. \u003ccode>WORDS [12.5]\u003c/code> converts a number. \u003ccode>SIZE [text]\u003c/code> measures UTF-16 length and \u003ccode>PIECE [text,start,end]\u003c/code> slices it.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>FLAG\u003c/td>\u003ctd>\u003ccode>ON\u003c/code> and \u003ccode>OFF\u003c/code>. Required for CHECK.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>COLOR\u003c/td>\u003ctd>\u003ccode>WHITE BLACK CYAN BLUE LIME PINK RED GOLD SLATE VIOLET\u003c/code>.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>NUMBERS / TEXTS\u003c/td>\u003ctd>Immutable typed racks. \u003ccode>NUMBER_RACK [1, 2]\u003c/code> and \u003ccode>TEXT_RACK [\"a\", \"b\"]\u003c/code> construct one. \u003ccode>NUM_AT [rack,index]\u003c/code> and \u003ccode>TEXT_AT [rack,index]\u003c/code> use zero-based indexes and return 0 or empty text when absent. \u003ccode>NUM_COUNT\u003c/code> and \u003ccode>TEXT_COUNT\u003c/code> return length. \u003ccode>NUM_PUSH\u003c/code> and \u003ccode>TEXT_PUSH\u003c/code> return a new rack. \u003ccode>SPLIT [text,delimiter]\u003c/code> builds a text rack and \u003ccode>WEAVE [rack,delimiter]\u003c/code> joins it.\u003c/td>\u003c/tr>\n  \u003c/tbody>\u003c/table>\n  \u003cp>From strongest to weakest binding, with left-associative operators at each level.\u003c/p>\n  \u003ctable>\u003ctbody>\n  \u003ctr>\u003cth>Operator\u003c/th>\u003cth>Result\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>\u003ccode>**: //: %%:\u003c/code>\u003c/td>\u003ctd>NUMBER multiplication, division, remainder.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>\u003ccode>+- -+\u003c/code>\u003c/td>\u003ctd>NUMBER addition, subtraction.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>\u003ccode>++\u003c/code>\u003c/td>\u003ctd>TEXT concatenation.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>\u003ccode>=? !? &gt;? &lt;? &gt;=? &lt;=?\u003c/code>\u003c/td>\u003ctd>Equality, inequality, greater, less, greater or equal, less or equal. Equality compares values of the same scalar type. Ordering uses NUMBER.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>\u003ccode>&amp;:\u003c/code>\u003c/td>\u003ctd>Short-circuit FLAG conjunction.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>\u003ccode>|:\u003c/code>\u003c/td>\u003ctd>Short-circuit FLAG disjunction.\u003c/td>\u003c/tr>\n  \u003c/tbody>\u003c/table>\n  \u003cp>\u003ccode>SHIFT value &lt;~ expression\u003c/code> assigns. \u003ccode>&lt;+\u003c/code> adds to a NUMBER and \u003ccode>&lt;-\u003c/code> subtracts from it. \u003ccode>CELL\u003c/code> is mutable and \u003ccode>CRYSTAL\u003c/code> is constant. \u003ccode>CYCLE\u003c/code> truncates its NUMBER to an integer and repeats up to 10,000 times. \u003ccode>NOTE\u003c/code> sends a message to the console.\u003c/p>\n  \u003cpre>\u003ccode>CRYSTAL MaxSpeed :: NUMBER @ 8\nCELL Visits :: NUMBER @ 0\n\nSPARK SpeedAt [Level :: NUMBER] GIVES NUMBER ::\n    CHECK Level &gt;? 3 ::\n        YIELD MaxSpeed\n    OTHERWISE ::\n        YIELD Level **: 2\n    SEAL\nSEAL\n\nSPARK Demonstrate [] ::\n    CYCLE 3 ::\n        SHIFT Visits &lt;+ 1\n    SEAL\n    NOTE @ \"Speed \" ++ WORDS [CALL SpeedAt [Visits]]\nSEAL\u003c/code>\u003c/pre>\n\n  \u003ch2 id=\"links\">Charge Link System\u003c/h2>\n  \u003cp>Declare \u003ccode>GATE Name :: OUT TYPE\u003c/code> in the sender, and \u003ccode>GATE Name :: IN TYPE\u003c/code> in the receiver. The compiler checks names, directions, matching types and duplicates, then records the routes. \u003ccode>DEPEND Chamber\u003c/code> requires an incoming link from that chamber and requires the dependency to be awakened if its receiver is awakened. Signals are queued in source order. One output can feed multiple inputs. A signal goes only to an awakened receiver with an appropriate \u003ccode>CATCH\u003c/code>. During startup, awaken receivers before emitting the first signal. Feedback links are permitted and must terminate within the runtime budget.\u003c/p>\n  \u003cp>In Studio, use \u003cstrong>Link Editor\u003c/strong>. Drag nodes by their headers, select an output and then the matching input. The editor writes the \u003ccode>LINK\u003c/code> into CORE. Removing an edge deletes that line. The list shows invalid references, type mismatches and duplicate links. Zoom changes the graph view.\u003c/p>\n  \u003cpre>\u003ccode>CHAMBER Counter ::\n    CELL Points :: NUMBER @ 0\n    GATE ScoreSignal :: OUT NUMBER\n    SPARK Increase [Amount :: NUMBER] ::\n        SHIFT Points &lt;+ Amount\n        PULSE ScoreSignal @ Points\n    SEAL\nSEAL\n\nCHAMBER Display ::\n    GATE ScoreInput :: IN NUMBER\n    DEPEND Counter\n    CANVAS Screen ::\n        FORGE Label :: ScoreText\n        COAT ScoreText ::\n            INK @ WHITE\n            SCALE @ 24\n        SEAL\n    SEAL\n    CATCH ScoreInput [Value] ::\n        SHIFT ScoreText.CONTENT &lt;~ Value\n    SEAL\nSEAL\n\nCORE Application ::\n    LINK Counter.ScoreSignal &gt;&gt; Display.ScoreInput\n    AWAKEN Counter\n    AWAKEN Display\n    IGNITE Counter.Increase @ 10\nSEAL\u003c/code>\u003c/pre>\n\n  \u003ch2 id=\"graphics\">Graphics, touch and game logic\u003c/h2>\n  \u003ctable>\u003ctbody>\n  \u003ctr>\u003cth>Object\u003c/th>\u003cth>Behavior\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>Label, Button, Field\u003c/td>\u003ctd>Display CONTENT text. Labels accept scalar coercion from NUMBER, FLAG and COLOR when updated with SHIFT. Button taps and committed Field changes send \u003ccode>Object.TAP\u003c/code> with a TEXT payload. Field CONTENT is editable.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>Box, Orb, Sprite\u003c/td>\u003ctd>Rectangle, ellipse, and image. Sprite ASSET points to a packaged PNG, JPEG, GIF or WebP image. Box, Orb and Sprite can also receive TAP.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>Scene, Cube, Mesh\u003c/td>\u003ctd>Scene is a GPU-rendered WebGL canvas with a perspective camera. Each scene draws the Cube and Mesh objects in its chamber. Mesh ASSET points to a \u003ccode>.mesh\u003c/code> file containing a flat JSON array of XYZ triples, three vertices per triangle. This is an asset data format and can be imported. A Cube needs no asset.\u003c/td>\u003c/tr>\n  \u003c/tbody>\u003c/table>\n  \u003cp>\u003ccode>X Y Z WIDTH HEIGHT DEPTH SCALE TURN\u003c/code> are NUMBER. 2D objects use CSS pixels with the origin at the upper-left and TURN in degrees. In 3D, XYZ and WIDTH/HEIGHT/DEPTH use scene units, Y points up, and TURN rotates around the Y axis. \u003ccode>INK\u003c/code> and \u003ccode>FILL\u003c/code> accept COLOR. \u003ccode>VISIBLE\u003c/code> accepts FLAG. \u003ccode>CONTENT\u003c/code> and \u003ccode>ASSET\u003c/code> use TEXT. Set an object property through COAT or SHIFT, and read it with \u003ccode>Object.PROPERTY\u003c/code>.\u003c/p>\n  \u003cp>\u003ccode>CATCH TICK [elapsed]\u003c/code> receives elapsed milliseconds at up to 30 events per second, capped at 100 ms per event. Use it for animation and game state. \u003ccode>CATCH KEY [key]\u003c/code> receives key names such as \u003ccode>\"ArrowLeft\"\u003c/code>. For touch controls use button TAP handlers. The runtime offers the following primitives for physics, movement and simple AI.\u003c/p>\n  \u003cul>\n  \u003cli>\u003ccode>RANDOM [min,max]\u003c/code>, \u003ccode>ABS [n]\u003c/code>, \u003ccode>ROOT [n]\u003c/code>, \u003ccode>ROUND [n]\u003c/code>, \u003ccode>SINE [radians]\u003c/code>, \u003ccode>COSINE [radians]\u003c/code> and \u003ccode>CLAMP [n,min,max]\u003c/code>.\u003c/li>\n  \u003cli>\u003ccode>DISTANCE [x,y,a,b]\u003c/code>, \u003ccode>NEAR [x,y,a,b,radius]\u003c/code> and \u003ccode>OVERLAP [x,y,width,height,a,b,widthB,heightB]\u003c/code> support 2D collision checks.\u003c/li>\n  \u003cli>\u003ccode>BOUNCE [velocity,factor]\u003c/code> reverses and scales velocity. \u003ccode>GRAVITY [velocity,acceleration,millis]\u003c/code> integrates velocity. \u003ccode>CHASE [current,target,maxStep]\u003c/code> moves toward a destination on one axis.\u003c/li>\n  \u003c/ul>\n  \u003cpre>\u003ccode>CHAMBER Spin ::\n    CANVAS Exhibit ::\n        FORGE Scene :: View\n        FORGE Cube :: Model\n        COAT Model ::\n            FILL @ CYAN\n        SEAL\n    SEAL\n    CATCH TICK [Elapsed] ::\n        SHIFT Model.TURN &lt;+ Elapsed **: 0.06\n    SEAL\nSEAL\nCORE Gallery ::\n    AWAKEN Spin\nSEAL\u003c/code>\u003c/pre>\n\n  \u003ch2 id=\"services\">Audio, storage, files and multiplayer\u003c/h2>\n  \u003cp>Declare the required capability with \u003ccode>PERMIT\u003c/code> in the chamber using it. Network access, file access and stored data prompt for runtime approval. Launch audio and file actions from TAP to preserve browser user activation. Services are asynchronous where browser APIs require it.\u003c/p>\n  \u003ctable>\u003ctbody>\n  \u003ctr>\u003cth>Capability\u003c/th>\u003cth>Commands and events\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>AUDIO\u003c/td>\u003ctd>\u003ccode>TONE [frequency,millis]\u003c/code> plays a synthetic tone. \u003ccode>PLAY [\"assets/music.ogg\"]\u003c/code> plays bundled audio. Browser-supported MP3, WAV, Ogg, M4A and WebM audio can be used.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>STORAGE\u003c/td>\u003ctd>\u003ccode>STASH [key,text]\u003c/code> saves local text. \u003ccode>RECALL [key]\u003c/code> reads it, returning empty text for absent keys. The namespace uses the browser origin, project name and chamber name. A storage approval applies to the named namespace for the current run.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>FILES\u003c/td>\u003ctd>\u003ccode>PICK_FILE []\u003c/code> opens a picker. \u003ccode>CATCH FILE_INPUT [text]\u003c/code> receives up to 64 KiB of selected text. \u003ccode>SAVE_FILE [\"notes.txt\", text]\u003c/code> triggers a browser download.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>NETWORK\u003c/td>\u003ctd>\u003ccode>SOCKET [\"wss://…\"]\u003c/code> connects to a text WebSocket. \u003ccode>MQTT_OPEN [\"wss://…\",\"client-id\"]\u003c/code> opens an MQTT 3.1.1 clean session over WebSocket. After \u003ccode>CATCH NET_STATE [state]\u003c/code> receives \u003ccode>\"OPEN\"\u003c/code>, use \u003ccode>WIRE [message]\u003c/code> or \u003ccode>SUBSCRIBE [topic]\u003c/code> and \u003ccode>PUBLISH [topic,message]\u003c/code>. \u003ccode>CATCH NET_INPUT [text]\u003c/code> receives text. Other states are \u003ccode>\"CLOSED\"\u003c/code> and \u003ccode>\"ERROR\"\u003c/code>. \u003ccode>DISCONNECT []\u003c/code> closes the session. MQTT supports QoS 0 and brokers that accept unauthenticated or URL-mediated browser sessions.\u003c/td>\u003c/tr>\n  \u003c/tbody>\u003c/table>\n  \u003cp>For multiplayer, connect clients to the same relay or broker, subscribe to a shared room, and transmit application data such as positions. Define the message format in Charge using \u003ccode>WEAVE\u003c/code> or \u003ccode>++\u003c/code>, then parse with \u003ccode>SPLIT\u003c/code>, \u003ccode>TEXT_AT\u003c/code> and \u003ccode>DIGITS\u003c/code>. A relay or broker is an external service. Genesis supplies the client transport and language primitives.\u003c/p>\n\n  \u003ch2 id=\"runtime\">Charge Bytecode and runtime limits\u003c/h2>\n  \u003cp>The compiler lexes source lines, parses a tree, checks symbols, data types and CLS routes, folds constant operator expressions and emits numeric opcodes. Studio Run and Browser both unpack, verify and interpret the resulting CVM1 image. Bytecode uses structured operands encoded as UTF-8 JSON after the \u003ccode>CVM1\u003c/code> header. JSON serializes instruction data. The CVM executes only its verified instruction set.\u003c/p>\n  \u003ctable>\u003ctbody>\n  \u003ctr>\u003cth>Opcodes\u003c/th>\u003cth>Operands\u003c/th>\u003c/tr>\n  \u003ctr>\u003ctd>1 VALUE / 2 READ / 3 MATH\u003c/td>\u003ctd>Type and literal / local reference / operator and two expressions.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>4 CALL / 5 BUILTIN\u003c/td>\u003ctd>Operation or intrinsic name and expression arguments.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>16 SET / 17 SEND / 18 DO\u003c/td>\u003ctd>Target, shift operator and expression / gate and expression / operation and arguments.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>19 TEST / 20 LOOP\u003c/td>\u003ctd>Condition and two code blocks / count and body.\u003c/td>\u003c/tr>\n  \u003ctr>\u003ctd>21 RETURN / 22 LOG / 23 START / 24 HOST\u003c/td>\u003ctd>Result / text or other value / chamber / capability instruction and arguments.\u003c/td>\u003c/tr>\n  \u003c/tbody>\u003c/table>\n  \u003cp>Instructions carry file, line and column for diagnostics. Startup or a callback gets up to 24,000 instruction steps and a time budget checked during execution. The CVM limits call depth to 64, the live signal queue to 512 events and a rack to 256 entries. Runtime data and queued payload sizes are bounded. Browser memory management releases discarded values. Stop cancels pending animation, closes browser services, releases render resources and removes the project stage.\u003c/p>\n\n  \u003ch2>Reserved word index\u003c/h2>\n  \u003cp>\u003ccode>CHAMBER CORE CELL CRYSTAL SPARK IGNITE GATE LINK PULSE CATCH SHIFT CHECK OTHERWISE CYCLE YIELD CANVAS COAT FORGE AWAKEN SEAL IN OUT GIVES NOTE PERMIT DEPEND CALL ON OFF TAP\u003c/code>. The type, color, object, property, event, permission, intrinsic and service names listed above are also reserved.\u003c/p>\n\u003c/main>\n\u003c/body>\u003c/html>\n";
+(() => {
+  const {$,element,logger,permit,download,safeName,pick,bytes,record}=ChargeUI;
+  const {decode,encode,source,openSource,executable,openExecutable,pathOK,projectName,need}=ChargePackage;
+  const editor=$('editor'), high=$('highlight'), log=logger($('console'),locate);
+  let project,active=null,selected=null,openTabs=[],revision=0,build=null,vm=null,saveTimer=0,diagnostics=0,building=false;
+  let histories=new Map(), positions=new Map(), zoom=1, graphMode=false, outPort=null;
+  const setStatus=message=>$('studioStatus').textContent=message;
+  const showError=error=>log(ChargeVM.describe(error),'error',error.at);
+  const commands=[...ChargeLanguage.reserved];
+  const symbols=['::','@','[',']','>>','<~','<+','<-','+-','-+','**:','=?','>?','"','.',','];
+  const highlightPattern=/--[^\n]*|"(?:[^"\\\n]|\\.)*"?|\b[A-Za-z_][A-Za-z_0-9]*\b|-?\d+(?:\.\d+)?|>=\?|<=\?|\*\*:|\/\/:|%%:|::|>>|<~|<\+|<-|\+\+|\+-|-\+|=\?|!\?|>\?|<\?|&:|\|:|[\[\]@.,]/g;
+  const sourceFiles=()=>new Map([...project.files].filter(([name])=>name.endsWith('.ch')&&!name.startsWith('assets/')).map(([name,data])=>[name,decode(data)]));
+  const layout=()=>[...positions].slice(0,128);
+  const assetFiles=()=>new Map([...project.files].filter(([name])=>name.startsWith('assets/')));
+  function repaint(){
+    const text=editor.value, fragment=document.createDocumentFragment();
+    let last=0;
+    for(const match of text.matchAll(highlightPattern)){
+      const value=match[0], start=match.index;
+      if(start>last)fragment.append(document.createTextNode(text.slice(last,start)));
+      const kind=value.startsWith('--')?'comment':value.startsWith('"')?'str':ChargeLanguage.reserved.has(value)?'kw':
+        /^-?\d/.test(value)?'num':/^[A-Za-z_]/.test(value)?'':'op';
+      fragment.append(kind?element('span',value,kind):document.createTextNode(value));
+      last=start+value.length;
+    }
+    fragment.append(document.createTextNode(text.slice(last)+'\n'));
+    high.replaceChildren(fragment);
+    $('lines').textContent=text.split('\n').map((_,i)=>i+1).join('\n');
+    scroll();
+  }
+  function scroll(){high.scrollTop=editor.scrollTop;high.scrollLeft=editor.scrollLeft;$('lineclip').scrollTop=editor.scrollTop;}
+  function filesUI(){
+    $('projectName').textContent=project.name;
+    $('files').replaceChildren();
+    const folders=new Set(project.folders);
+    for(const path of project.files.keys()){
+      const chunks=path.split('/');
+      while(chunks.length>1){chunks.pop();folders.add(chunks.join('/'));}
+    }
+    for(const path of [...folders,...project.files.keys()].sort()){
+      const folder=folders.has(path), code=path.endsWith('.ch')&&!path.startsWith('assets/');
+      const indent=path.split('/').length-1;
+      const button=element('button',(folder?'▸ ':code?'ϟ ':'◇ ')+path.split('/').at(-1),'file '+(folder?'folder':code?'':'asset'));
+      button.title=path;button.style.paddingLeft=(10+indent*13)+'px';
+      button.setAttribute('aria-selected',String(path===selected));
+      button.onclick=()=>{
+        selected=path;
+        if(code&&!folder)openTab(path);
+        else{filesUI();setStatus(folder?path+'/':path+' · '+project.files.get(path).length+' bytes');}
+      };
+      $('files').append(button);
+    }
+    $('rename').disabled=!selected;$('delete').disabled=!selected;
+  }
+  function tabsUI(){
+    $('tabs').replaceChildren();
+    for(const key of openTabs){
+      const tab=element('div',undefined,'tab'), label=element('button',key);
+      label.setAttribute('aria-selected',String(key===active));label.onclick=()=>openTab(key);
+      const close=element('button','×','close-tab');close.setAttribute('aria-label','Close '+key);
+      close.onclick=()=>{
+        openTabs=openTabs.filter(item=>item!==key);
+        if(active===key){active=null;switchTab(openTabs.at(-1)||null);}
+        else tabsUI();
+      };
+      tab.append(label,close);$('tabs').append(tab);
+    }
+  }
+  function switchTab(path){
+    active=path;editor.disabled=!path;
+    editor.value=path?decode(project.files.get(path)):'';
+    editor.setSelectionRange(0,0);editor.scrollTo(0,0);
+    $('suggestions').hidden=true;tabsUI();filesUI();repaint();historyButtons();
+  }
+  function openTab(path){
+    if(!openTabs.includes(path))openTabs.push(path);
+    selected=path;switchTab(path);
+  }
+  function locate(at){
+    if(!project.files.has(at[0]))return;
+    if(graphMode)toggleGraph();
+    openTab(at[0]);
+    const lines=editor.value.split('\n'), offset=lines.slice(0,at[1]-1).reduce((n,s)=>n+s.length+1,0);
+    editor.focus();editor.setSelectionRange(offset,offset+(lines[at[1]-1]?.length||0));editor.scrollTop=(at[1]-2)*22;
+  }
+  function historyButtons(){
+    const h=histories.get(active);
+    $('undo').disabled=!h?.past.length;$('redo').disabled=!h?.future.length;
+  }
+  function edited(){
+    if(!active)return;
+    const before=decode(project.files.get(active)), after=editor.value;
+    if(before!==after){
+      if(!histories.has(active))histories.set(active,{past:[],future:[]});
+      const h=histories.get(active);h.past.push(before);h.future.length=0;
+      if(h.past.length>75)h.past.shift();
+      project.files.set(active,encode(after));change();
+    }
+    repaint();historyButtons();
+  }
+  function history(redo){
+    const h=histories.get(active);if(!h)return;
+    const take=redo?h.future:h.past, put=redo?h.past:h.future;
+    if(!take.length)return;
+    put.push(editor.value);editor.value=take.pop();
+    project.files.set(active,encode(editor.value));change();repaint();historyButtons();
+  }
+  function change(){
+    revision++;build=null;$('exportBuild').disabled=false;setStatus('Editing · autosave pending');
+    if(graphMode)renderGraph();
+    clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),550);
+    clearTimeout(diagnostics);
+    diagnostics=setTimeout(()=>{
+      try{ChargeLanguage.verify({version:1,...ChargeLanguage.parse(sourceFiles())},assetFiles());
+        editor.removeAttribute('aria-invalid');if($('studioStatus').dataset.diagnostic==='yes')setStatus('Source validated');
+        $('studioStatus').dataset.diagnostic='no';
+      }catch(error){editor.setAttribute('aria-invalid','true');$('studioStatus').dataset.diagnostic='yes';setStatus(ChargeVM.describe(error));}
+    },700);
+  }
+  async function save(explicit){
+    const version=revision;
+    try{
+      await record('studio-draft',{name:project.name,files:project.files,folders:project.folders,layout:layout()});
+      if(revision===version)setStatus(explicit?'Project saved on this device':'Autosaved on this device');
+      if(explicit)log('Saved local draft.');
+    }catch(error){log('Local save unavailable: '+error.message,'warning');}
+  }
+  function load(next){
+    clearTimeout(saveTimer);clearTimeout(diagnostics);
+    project=next;active=null;selected=null;openTabs=[];histories=new Map();positions=new Map(next.layout||[]);outPort=null;
+    stop();$('console').replaceChildren();
+    const first=[...sourceFiles().keys()][0];if(first)openTab(first);else switchTab(null);
+    change();
+  }
+  function fromExample(name){
+    return {name,folders:[],files:new Map(Object.entries(CHARGE_EXAMPLES[name]).map(([key,value])=>[key,encode(value)]))};
+  }
+  function format(){
+    if(!active)return;
+    let depth=0;
+    const formatted=editor.value.split('\n').map(line=>{
+      const trim=line.trim(), token=trim.split(/\s+/)[0];
+      if(token==='SEAL'||token==='OTHERWISE')depth=Math.max(0,depth-1);
+      const output=trim?'    '.repeat(depth)+trim:'';
+      if(['CHAMBER','CORE','SPARK','CATCH','CANVAS','COAT','CHECK','OTHERWISE','CYCLE'].includes(token)&&/::\s*(?:--.*)?$/.test(trim))depth++;
+      return output;
+    }).join('\n').trimEnd()+'\n';
+    editor.value=formatted;edited();
+  }
+  function insert(value,start=editor.selectionStart,end=editor.selectionEnd){
+    if(!active)return;
+    editor.setRangeText(value,start,end,'end');edited();editor.focus();
+  }
+  function suggest(force=false){
+    if(!active)return;
+    const selected=editor.selectionStart, token=editor.value.slice(0,selected).match(/[A-Za-z_][A-Za-z_0-9]*$/)?.[0]||'';
+    const current=editor.value.slice(0,selected).split('\n').at(-1);
+    const candidates=[...new Set([...commands,...(editor.value.match(/\b[A-Za-z_][A-Za-z_0-9]*\b/g)||[])])];
+    const matches=candidates.filter(word=>word!==token&&word.toLowerCase().startsWith(token.toLowerCase())).slice(0,7);
+    const menu=$('suggestions');
+    menu.hidden=(!force&&token.length<2)||!matches.length||current.startsWith('--')||(current.match(/(?<!\\)"/g)||[]).length%2!==0;
+    if(menu.hidden)return;
+    menu.replaceChildren(...matches.map(word=>{
+      const button=element('button',word);
+      button.onpointerdown=event=>event.preventDefault();
+      button.onclick=()=>{insert(word,selected-token.length,selected);menu.hidden=true;};
+      return button;
+    }));
+  }
+  function nextMatch(){
+    const query=$('query').value;if(!query||!active)return -1;
+    let offset=editor.value.indexOf(query,editor.selectionEnd);
+    if(offset===-1)offset=editor.value.indexOf(query);
+    if(offset!==-1){
+      const row=editor.value.slice(0,offset).split('\n').length-1;
+      editor.focus();editor.setSelectionRange(offset,offset+query.length);
+      editor.scrollTop=Math.max(0,row*22-editor.clientHeight/3);
+    }else setStatus('Text not found');
+    return offset;
+  }
+  function fileExists(path){
+    return project.files.has(path)||project.folders.includes(path);
+  }
+  function branchExists(path){
+    return [...project.files.keys(),...project.folders].some(key=>key.startsWith(path+'/'));
+  }
+  function noFileParent(path){
+    const parts=path.split('/');
+    while(parts.length>1){parts.pop();if(project.files.has(parts.join('/')))return false;}
+    return true;
+  }
+  function requestPath(message,initial,folder=false){
+    const draft=prompt(message,initial);if(draft===null)return null;
+    const path=draft.trim();
+    need(pathOK(path)&&path!=='project.json'&&noFileParent(path),'Invalid project path');
+    need(!fileExists(path)&&(folder||!branchExists(path)),'A file or folder already uses that path');
+    return path;
+  }
+  function stop(){
+    vm?.stop();vm=null;$('runStatus').textContent='Stopped';
+    $('stage').replaceChildren(element('div','Compile & Run opens the project here.','stage-message'));
+  }
+  async function compile(){
+    if(building)return null;
+    building=true;$('compile').disabled=true;$('run').disabled=true;$('exportBuild').disabled=true;
+    $('console').replaceChildren();
+    const start=performance.now(),current=revision;
+    try{
+      const {program,warnings}=ChargeLanguage.compile(sourceFiles(),assetFiles());
+      const output=await executable(project.name,program,project.files);
+      const pkg=await openExecutable(output);
+      if(current!==revision){log('Project edited during compilation. Build discarded.','warning');return null;}
+      build={output,pkg};
+      for(const [at,message] of warnings)log(at.join(':')+' · '+message,'warning',at);
+      log('Compiled in '+(performance.now()-start).toFixed(1)+' ms · '+output.length.toLocaleString()+' bytes');
+      editor.removeAttribute('aria-invalid');
+      return build;
+    }catch(error){build=null;showError(error);return null;}
+    finally{
+      building=false;$('compile').disabled=false;$('run').disabled=false;$('exportBuild').disabled=false;
+    }
+  }
+  function toggleGraph(){
+    graphMode=!graphMode;$('codeView').hidden=graphMode;$('editorTools').hidden=graphMode;
+    $('graphView').hidden=!graphMode;$('graphTools').hidden=!graphMode;
+    $('workTitle').textContent=graphMode?'LINK EDITOR':'SOURCE';
+    $('link').setAttribute('aria-pressed',String(graphMode));outPort=null;
+    if(graphMode)renderGraph();else scroll();
+  }
+  function rewrite(path,lines,at){
+    const normalized=lines.join('\n');
+    if(path===active){editor.value=normalized;edited();}
+    else{
+      const old=decode(project.files.get(path));
+      if(!histories.has(path))histories.set(path,{past:[],future:[]});
+      histories.get(path).past.push(old);histories.get(path).future.length=0;
+      project.files.set(path,encode(normalized));change();
+    }
+    if(at)setStatus(at);
+  }
+  function renderGraph(){
+    const graph=$('graph'),region=$('graphRegion'),list=$('linkList');
+    graph.replaceChildren();list.replaceChildren();$('zoomValue').textContent=Math.round(zoom*100)+'%';
+    let tree;
+    try{tree=ChargeLanguage.parse(sourceFiles());if(!tree.core)throw Error('Add a CORE to edit links.');}
+    catch(error){$('graphInfo').textContent=ChargeVM.describe(error);return;}
+    const gates=new Map(), nodes=new Map();
+    const canvas=element('canvas',undefined,'graphlines');graph.append(canvas);
+    graph.style.transform='scale('+zoom+')';
+    $('graphInfo').textContent=outPort?'Selected '+outPort.key+' · choose a matching input.':'Select an output, then an input.';
+    for(const [i,chamber] of tree.chambers.entries()){
+      const label=chamber.name;
+      if(!positions.has(label))positions.set(label,{x:18+(i%3)*216,y:18+Math.floor(i/3)*250});
+      const pos=positions.get(label), node=element('div',undefined,'node');
+      node.style.left=pos.x+'px';node.style.top=pos.y+'px';
+      const handle=element('div',label,'nodehead');
+      handle.title='Drag '+label;
+      handle.onpointerdown=event=>{
+        if(event.button!==0)return;
+        event.preventDefault();handle.setPointerCapture(event.pointerId);
+        const x=event.clientX,y=event.clientY,left=pos.x,top=pos.y;
+        handle.onpointermove=move=>{
+          pos.x=Math.max(0,Math.min(3000,left+(move.clientX-x)/zoom));
+          pos.y=Math.max(0,Math.min(3000,top+(move.clientY-y)/zoom));
+          node.style.left=pos.x+'px';node.style.top=pos.y+'px';draw();
+        };
+        const release=()=>{
+          if(!handle.onpointermove)return;
+          handle.onpointermove=null;clearTimeout(saveTimer);saveTimer=setTimeout(()=>save(false),550);
+        };
+        handle.onpointerup=release;handle.onlostpointercapture=release;
+      };
+      const ports=element('div',undefined,'nodeports');node.append(handle,ports);graph.append(node);nodes.set(label,node);
+      for(const [,name,dir,type] of chamber.gates){
+        const key=label+'.'+name, port=element('button',dir+' · '+name+' · '+type,dir.toLowerCase());
+        if(outPort?.key===key)port.classList.add('selected');
+        port.title=key+' · '+dir+' '+type;ports.append(port);gates.set(key,{port,type,dir,node});
+        port.onclick=()=>{
+          if(dir==='OUT'){outPort=outPort?.key===key?null:{key,type};renderGraph();return;}
+          if(!outPort){$('graphInfo').textContent='Select an OUT gate before '+key;return;}
+          if(outPort.type!==type){$('graphInfo').textContent='Type mismatch: '+outPort.type+' cannot enter '+type;return;}
+          if(tree.core.links.some(([,from,to])=>from===outPort.key&&to===key)){
+            $('graphInfo').textContent='This link already exists.';return;
+          }
+          const [path,line]=tree.core.at, lines=decode(project.files.get(path)).split('\n');
+          lines.splice(line,0,'    LINK '+outPort.key+' >> '+key);outPort=null;rewrite(path,lines);
+        };
+      }
+      if(!chamber.gates.length)ports.append(element('small','No gates'));
+    }
+    function draw(){
+      let width=240,height=$('graphScroll').clientHeight/zoom;
+      for(const [key,node] of nodes){
+        const pos=positions.get(key);
+        width=Math.max(width,pos.x+node.offsetWidth+18);height=Math.max(height,pos.y+node.offsetHeight+18);
+      }
+      region.style.width=Math.max($('graphScroll').clientWidth,width*zoom)+'px';region.style.height=Math.ceil(height*zoom)+'px';
+      graph.style.width=Math.ceil(width)+'px';graph.style.height=Math.ceil(height)+'px';
+      const ratio=Math.min(1,2000/Math.max(width,height));
+      canvas.width=Math.ceil(width*ratio);canvas.height=Math.ceil(height*ratio);
+      canvas.style.width=width+'px';canvas.style.height=height+'px';
+      const ctx=canvas.getContext('2d');ctx.scale(ratio,ratio);ctx.lineWidth=2;
+      for(const [,from,to] of tree.core.links){
+        const a=gates.get(from),b=gates.get(to);
+        if(!a||!b)continue;
+        const root=graph.getBoundingClientRect(), ea=a.port.getBoundingClientRect(), eb=b.port.getBoundingClientRect();
+        const ax=(ea.right-root.left)/zoom, ay=(ea.top+ea.height/2-root.top)/zoom;
+        const bx=(eb.left-root.left)/zoom, by=(eb.top+eb.height/2-root.top)/zoom;
+        ctx.strokeStyle=a.type===b.type&&a.dir==='OUT'&&b.dir==='IN'?'#65ebf2':'#ff8bac';
+        ctx.beginPath();ctx.moveTo(ax,ay);ctx.bezierCurveTo(ax+65,ay,bx-65,by,bx,by);ctx.stroke();
+      }
+    }
+    const seen=new Set();
+    for(const [[path,line],from,to] of tree.core.links){
+      const a=gates.get(from),b=gates.get(to),key=from+' >> '+to;
+      const valid=a?.dir==='OUT'&&b?.dir==='IN'&&a.type===b.type&&!seen.has(key);seen.add(key);
+      const row=element('div',undefined,'linkrow');
+      row.append(element('span',(valid?'':'Invalid · ')+key));
+      row.style.color=valid?'var(--cyan)':'var(--pink)';
+      const remove=element('button','Remove');
+      remove.onclick=()=>{const lines=decode(project.files.get(path)).split('\n');lines.splice(line-1,1);rewrite(path,lines);};
+      row.append(remove);list.append(row);
+    }
+    if(!tree.core.links.length)list.append(element('small','No LINK instructions'));
+    draw();
+  }
+  function action(fn){return async()=>{try{await fn();}catch(error){showError(error);}};}
+  $('new').onclick=action(()=>{
+    const name=prompt('Project name','MyChargeProject');if(name===null)return;
+    need(projectName(name),'Choose a name from 1 to 80 characters');
+    load({...fromExample('HelloWorld'),name:name.trim()});
+  });
+  $('open').onclick=()=>$('sourcePicker').click();
+  pick($('sourcePicker'),files=>action(async()=>{
+    const file=files[0];need(/\.charge$/i.test(file.name),'Select a .charge source package');
+    load(await openSource(await bytes(file)));log('Opened '+file.name);
+  })());
+  $('save').onclick=()=>save(true);
+  $('exportSource').onclick=action(()=>download(safeName(project.name)+'.charge',source(project.name,project.files,project.folders,layout())));
+  $('compile').onclick=()=>compile();
+  $('run').onclick=action(async()=>{
+    const result=await compile();if(!result)return;
+    stop();vm=ChargeVM.run(result.pkg,$('stage'),{log,status:text=>$('runStatus').textContent=text,permit});
+  });
+  $('exportBuild').onclick=action(async()=>{
+    const result=build||await compile();if(result)download(safeName(result.pkg.name)+'.vcharge',result.output);
+  });
+  $('stop').onclick=stop;$('clear').onclick=()=>$('console').replaceChildren();
+  $('link').onclick=toggleGraph;$('graphRefresh').onclick=renderGraph;
+  $('zoomIn').onclick=()=>{zoom=Math.min(2,zoom+.15);renderGraph();};
+  $('zoomOut').onclick=()=>{zoom=Math.max(.35,zoom-.15);renderGraph();};
+  $('docs').onclick=()=>{$('docFrame').srcdoc=CHARGE_DOC;$('documentation').showModal();};
+  $('closeDocs').onclick=()=>$('documentation').close();
+  $('examples').onchange=()=>{const name=$('examples').value;if(name)load(fromExample(name));$('examples').value='';};
+  $('component').onclick=action(()=>{
+    const base=selected&&(project.folders.includes(selected)||branchExists(selected))?selected+'/':'';
+    const path=requestPath('Component path (.ch)',base+'Component.ch');if(!path)return;
+    need(path.endsWith('.ch')&&!path.startsWith('assets/'),'Use a .ch file outside assets/');
+    let key=path.split('/').at(-1).slice(0,-3).replace(/[^A-Za-z_0-9]/g,'_');
+    if(!/^[A-Za-z_]/.test(key)||ChargeLanguage.reserved.has(key)||['__proto__','constructor','prototype'].includes(key))key='Component_'+key;
+    key=key.slice(0,64);project.files.set(path,encode('CHAMBER '+key+' ::\n\nSEAL\n'));openTab(path);change();
+  });
+  $('folder').onclick=action(()=>{
+    const path=requestPath('Folder path','components',true);if(!path)return;
+    project.folders.push(path);selected=path;filesUI();change();
+  });
+  $('import').onclick=()=>$('assetPicker').click();
+  pick($('assetPicker'),files=>action(async()=>{
+    const prefix=selected?.startsWith('assets/')&&branchExists(selected)?selected:'assets';
+    const imported=new Map(), target=project;
+    for(const file of files){
+      const path=prefix+'/'+file.name.replace(/[^a-zA-Z0-9_. -]/g,'_');
+      need(pathOK(path)&&noFileParent(path)&&!branchExists(path)&&!project.folders.includes(path)&&!imported.has(path),'Invalid or duplicate resource path');
+      if(project.files.has(path)&&!confirm('Replace '+path+'?'))continue;
+      imported.set(path,await bytes(file));
+    }
+    if(project!==target)return;
+    for(const [path,content] of imported)project.files.set(path,content);
+    filesUI();change();log(imported.size+' resources imported.');
+  })());
+  $('rename').onclick=action(()=>{
+    const old=selected, isFolder=!project.files.has(old);
+    const path=requestPath('New path',old,isFolder);if(!path)return;
+    need(!path.startsWith(old+'/'),'Choose a destination outside this folder');
+    const move=key=>key===old?path:key.startsWith(old+'/')?path+key.slice(old.length):key;
+    const nextFiles=new Map([...project.files].map(([key,data])=>[move(key),data]));
+    need(nextFiles.size===project.files.size,'Rename would overwrite a project file');
+    project.files=nextFiles;project.folders=[...new Set(project.folders.map(move))];
+    openTabs=openTabs.map(move).filter(key=>key.endsWith('.ch')&&!key.startsWith('assets/'));
+    histories=new Map([...histories].map(([key,h])=>[move(key),h]));
+    const next=active?move(active):null;
+    selected=path;switchTab(openTabs.includes(next)?next:openTabs.at(-1)||null);change();
+  });
+  $('delete').onclick=()=>{
+    if(!selected||!confirm('Delete '+selected+' from this project?'))return;
+    const within=key=>key===selected||key.startsWith(selected+'/');
+    for(const key of project.files.keys())if(within(key)){project.files.delete(key);histories.delete(key);}
+    project.folders=project.folders.filter(key=>!within(key));openTabs=openTabs.filter(key=>!within(key));
+    const next=active&&!within(active)?active:openTabs.at(-1)||null;
+    selected=next;switchTab(next);change();
+  };
+  editor.addEventListener('scroll',scroll);
+  editor.addEventListener('input',()=>{edited();suggest();});
+  editor.addEventListener('blur',()=>setTimeout(()=>{$('suggestions').hidden=true;},160));
+  editor.addEventListener('keydown',event=>{
+    if(event.key==='Escape')$('suggestions').hidden=true;
+    if((event.ctrlKey||event.metaKey)&&event.key===' '){event.preventDefault();suggest(true);}
+    if((event.ctrlKey||event.metaKey)&&['z','y'].includes(event.key.toLowerCase())){
+      event.preventDefault();history(event.shiftKey||event.key.toLowerCase()==='y');return;
+    }
+    if(event.key==='Tab'&&!event.shiftKey){
+      event.preventDefault();
+      if(!$('suggestions').hidden)$('suggestions').firstElementChild?.click();else insert('    ');
+    }
+  });
+  for(const symbol of symbols){const button=element('button',symbol);button.onpointerdown=e=>e.preventDefault();
+    button.onclick=()=>insert(symbol);$('symbols').append(button);}
+  $('find').onclick=()=>{$('findbar').hidden=!$('findbar').hidden;if(!$('findbar').hidden)$('query').focus();};
+  $('nextMatch').onclick=nextMatch;
+  $('query').onkeydown=event=>{if(event.key==='Enter')nextMatch();};
+  $('replaceOne').onclick=()=>{
+    const query=$('query').value;if(!query||!active)return;
+    if(editor.value.slice(editor.selectionStart,editor.selectionEnd)!==query&&nextMatch()<0)return;
+    insert($('replacement').value);
+  };
+  $('replaceAll').onclick=()=>{
+    const query=$('query').value;if(!query||!active)return;
+    editor.value=editor.value.split(query).join($('replacement').value);edited();
+  };
+  $('format').onclick=format;$('undo').onclick=()=>history(false);$('redo').onclick=()=>history(true);
+  load(fromExample('HelloWorld'));
+  clearTimeout(saveTimer);
+  const initial=revision;
+  record('studio-draft').then(draft=>{if(revision===initial&&draft?.files instanceof Map)load(draft);})
+    .catch(error=>log('Local drafts unavailable: '+error.message,'warning'));
+})();
+
+</script></body></html>
